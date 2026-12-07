@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# منصة نيرس ناو (nursenow) للتمريض والرعاية الصحية المنزلية
 
-## Getting Started
+منصة ويب متكاملة باللغة العربية (RTL) لإدارة وتقديم خدمات التمريض والرعاية الصحية المنزلية، مبنية باستخدام **Next.js (App Router)** و **Neon PostgreSQL** و **Drizzle ORM** وجاهزة للنشر على **Vercel**.
 
-First, run the development server:
+## المميزات الرئيسية
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+### 1. واجهة العملاء (Public Website)
+- **الصفحة الرئيسية (`/`)**: واجهة طبية هادئة تدعم RTL، تعرض الخدمات الأكثر طلبًا من قاعدة البيانات مباشرة، المميزات، خطوات الحصول على الخدمة، آراء العملاء، الإحصائيات، وبيانات التواصل.
+- **صفحة الخدمات (`/services`)**: عرض ديناميكي لجميع الخدمات النشطة مع البحث والفلترة، السعر، المدة، والتفاصيل.
+- **صفحة طلب الخدمة (`/order`)**: نموذج طلب متكامل مع عرض السعر الحالي للخدمة، حماية Rate Limiting، إنشاء رقم طلب فريد، وربط تلقائي بسجل المريض عبر رقم الهاتف.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. لوحة التحكم الإدارية (`/admin`)
+- **نظرة عامة (`/admin`)**: مؤشرات الأداء والرسوم البيانية (آخر 7 أيام، آخر 30 يومًا، أكثر الخدمات طلبًا، توزيع حالات الطلبات) مع فلترة زمنية.
+- **إدارة الطلبات (`/admin/orders`)**: بحث متقدم، فلترة بالحالة والتاريخ والخدمة، تحديث الحالات السبع مع سجل التاريخ، ملاحظات داخلية، وتعيين الموظف المسؤول.
+- **سجل المرضى (`/admin/patients`)**: تجميع تلقائي للمرضى عبر رقم الهاتف دون تكرار، ملف متكامل للمريض، ومراجعة/دمج السجلات المتطابقة.
+- **إدارة الخدمات (`/admin/services`)**: إضافة وتعديل الأسعار والصور (عبر رابط سحابي أو Vercel Blob) والترتيب، وتفعيل/إيقاف/حذف ناعم (Soft Delete) للحفاظ على الطلبات التاريخية.
+- **إدارة المستخدمين (`/admin/users`)**: إدارة حسابات الموظفين، تفعيل/تعطيل الحساب، تعيين الصلاحيات، وعرض سجل العمليات (`activity_logs`).
+- **مكتبة الصلاحيات (`/admin/permissions`)**: نظام RBAC ديناميكي يتحكم في الصفحات والأزرار وواجهات API وServer Actions من السيرفر.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## التثبيت والتشغيل المحلي
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. انسخ ملف المتغيرات البيئية:
+   ```bash
+   cp .env.example .env
+   ```
+2. حدّث قيم `.env` (خاصة `DATABASE_URL` و `SESSION_SECRET` و `ADMIN_EMAIL` و `ADMIN_PASSWORD`).
+3. ثبّت الحزم:
+   ```bash
+   npm install
+   ```
+4. ادفع هيكل قاعدة البيانات إلى Neon وشغّل بيانات التأسيس:
+   ```bash
+   npm run db:push
+   npm run db:seed
+   ```
+5. شغّل الخادم المحلي:
+   ```bash
+   npm run dev
+   ```
 
-## Learn More
+## النشر على Vercel
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. ارفع المشروع إلى GitHub (تأكد من عدم رفع ملف `.env`).
+2. أنشئ مشروعًا جديدًا على **Vercel** واربطه بالمستودع.
+3. أضف متغيرات البيئة التالية في إعدادات المشروع على Vercel:
+   - `DATABASE_URL`: رابط اتصال Neon PostgreSQL (Pooler).
+   - `SESSION_SECRET`: مفتاح عشوائي بطول 64 حرفًا.
+   - `BLOB_READ_WRITE_TOKEN` (اختياري): لرفع صور الخدمات عبر Vercel Blob.
+4. أمر البناء الافتراضي `npm run build` جاهز للعمل مباشرة في بيئة Vercel Serverless.
