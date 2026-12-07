@@ -108,7 +108,7 @@ export function AdminShell({
             </div>
             {!collapsed && (
               <div className="truncate">
-                <span className="block text-sm font-extrabold text-slate-900">نيرس ناو</span>
+                <span className="block text-sm font-extrabold text-slate-900">nursenow</span>
                 <span className="block text-[11px] text-teal-700">لوحة التحكم</span>
               </div>
             )}
@@ -187,7 +187,7 @@ export function AdminShell({
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-600 text-white">
                   <HeartPulse className="h-5 w-5" />
                 </div>
-                <span className="text-sm font-extrabold text-slate-900">لوحة نيرس ناو</span>
+                <span className="text-sm font-extrabold text-slate-900">لوحة nursenow</span>
               </div>
               <button
                 type="button"

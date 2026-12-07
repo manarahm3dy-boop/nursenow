@@ -27,10 +27,10 @@ export function Navbar() {
           </div>
           <div>
             <span className="block text-lg font-extrabold tracking-tight text-slate-900">
-              نيرس ناو
+              nursenow
             </span>
             <span className="block text-[11px] font-medium text-teal-700 -mt-1">
-              nursenow للرعاية المنزلية
+              للرعاية الصحية المنزلية
             </span>
           </div>
         </Link>

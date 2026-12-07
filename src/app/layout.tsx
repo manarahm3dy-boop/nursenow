@@ -3,9 +3,9 @@ import "./globals.css";
 import { ToastProvider } from "@/components/ui/toast";
 
 export const metadata: Metadata = {
-  title: "نيرس ناو | nursenow — خدمات التمريض والرعاية الصحية المنزلية",
+  title: "nursenow — خدمات التمريض والرعاية الصحية المنزلية",
   description:
-    "منصة نيرس ناو لتقديم خدمات التمريض والرعاية الصحية المنزلية بأعلى معايير الجودة والأمان عبر طاقم تمريضي مرخص ومؤهل.",
+    "منصة nursenow لتقديم خدمات التمريض والرعاية الصحية المنزلية بأعلى معايير الجودة والأمان عبر طاقم تمريضي مرخص ومؤهل.",
 };
 
 export default function RootLayout({

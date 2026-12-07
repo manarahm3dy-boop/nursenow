@@ -7,18 +7,18 @@ export function cn(...inputs: ClassValue[]) {
 
 export function formatCurrency(amount: number | string): string {
   const num = typeof amount === "string" ? parseFloat(amount) : amount;
-  if (Number.isNaN(num)) return "0 ر.س";
-  return `${new Intl.NumberFormat("ar-SA", {
+  if (Number.isNaN(num)) return "0 ج.م";
+  return `${new Intl.NumberFormat("ar-EG", {
     minimumFractionDigits: 0,
     maximumFractionDigits: 2,
-  }).format(num)} ر.س`;
+  }).format(num)} ج.م`;
 }
 
 export function formatDateAr(date: Date | string | null | undefined, includeTime = true): string {
   if (!date) return "—";
   const d = typeof date === "string" ? new Date(date) : date;
   if (Number.isNaN(d.getTime())) return "—";
-  return new Intl.DateTimeFormat("ar-SA", {
+  return new Intl.DateTimeFormat("ar-EG", {
     year: "numeric",
     month: "short",
     day: "numeric",

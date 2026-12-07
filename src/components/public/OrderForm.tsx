@@ -96,7 +96,7 @@ export function OrderForm({ services, initialServiceId }: OrderFormProps) {
           تم استلام طلبك بنجاح!
         </h2>
         <p className="mt-2 text-sm text-slate-600">
-          سيتواصل معك فريق التنسيق الطبي في نيرس ناو قريبًا لتأكيد الموعد.
+          سيتواصل معك فريق التنسيق الطبي في nursenow قريبًا لتأكيد الموعد.
         </p>
 
         <div className="mt-6 rounded-2xl bg-slate-50 border border-slate-200 p-5 text-right space-y-3">

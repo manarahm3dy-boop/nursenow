@@ -101,7 +101,7 @@ export default async function HomePage() {
     {
       name: "أم خالد العتيبي",
       service: "رعاية كبار السن",
-      text: "تجربة رائعة جدًا مع ممرضة نيرس ناو لوالدتي، التزام بالمواعيد وتعامل إنساني راقٍ ومهنية عالية.",
+      text: "تجربة رائعة جدًا مع ممرضة nursenow لوالدتي، التزام بالمواعيد وتعامل إنساني راقٍ ومهنية عالية.",
     },
     {
       name: "سلطان الدوسري",
@@ -135,7 +135,7 @@ export default async function HomePage() {
                 </span>
               </h1>
               <p className="text-base leading-relaxed text-slate-600 sm:text-lg max-w-xl">
-                نقدم في <strong>نيرس ناو (nursenow)</strong> باقة متكاملة من خدمات التمريض
+                نقدم في <strong>nursenow</strong> باقة متكاملة من خدمات التمريض
                 المنزلي، رعاية كبار السن، تضميد الجروح، المحاليل الوريدية، وسحب العينات
                 بإشراف كادر طبي مرخص.
               </p>
@@ -172,7 +172,7 @@ export default async function HomePage() {
               <div className="relative overflow-hidden rounded-3xl border border-teal-100 bg-white p-3 shadow-xl">
                 <img
                   src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1000&q=80"
-                  alt="خدمات التمريض المنزلي نيرس ناو"
+                  alt="خدمات التمريض المنزلي nursenow"
                   className="h-[360px] w-full rounded-2xl object-cover sm:h-[420px]"
                 />
                 <div className="absolute bottom-6 right-6 left-6 rounded-2xl bg-white/95 backdrop-blur-md p-4 shadow-lg border border-slate-100 flex items-center justify-between gap-4">
@@ -309,7 +309,7 @@ export default async function HomePage() {
       <section id="features" className="bg-white py-16 sm:py-20 border-y border-slate-200/70">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-sm font-bold text-teal-600">لماذا نيرس ناو؟</span>
+            <span className="text-sm font-bold text-teal-600">لماذا nursenow؟</span>
             <h2 className="mt-1 text-2xl font-extrabold text-slate-900 sm:text-3xl">
               مميزات الرعاية الصحية لدينا
             </h2>

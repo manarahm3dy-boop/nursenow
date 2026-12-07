@@ -106,7 +106,7 @@ export async function GET(req: NextRequest) {
 
       for (const [date, val] of map.entries()) {
         const d = new Date(date);
-        const label = new Intl.DateTimeFormat("ar-SA", {
+        const label = new Intl.DateTimeFormat("ar-EG", {
           month: "short",
           day: "numeric",
         }).format(d);

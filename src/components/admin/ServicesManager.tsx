@@ -384,7 +384,7 @@ export function ServicesManager({
             </div>
 
             <div>
-              <label className="text-xs font-bold text-slate-700">السعر (ر.س) *</label>
+              <label className="text-xs font-bold text-slate-700">السعر (ج.م) *</label>
               <Input
                 required
                 type="number"

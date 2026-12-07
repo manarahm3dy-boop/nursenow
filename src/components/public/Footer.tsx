@@ -13,8 +13,8 @@ export function Footer() {
                 <HeartPulse className="h-6 w-6" />
               </div>
               <div>
-                <span className="block text-lg font-bold text-white">نيرس ناو</span>
-                <span className="block text-xs text-teal-400">nursenow</span>
+                <span className="block text-lg font-bold text-white">nursenow</span>
+                <span className="block text-xs text-teal-400">للرعاية الصحية المنزلية</span>
               </div>
             </div>
             <p className="text-sm leading-relaxed text-slate-400">
@@ -82,7 +82,7 @@ export function Footer() {
         </div>
 
         <div className="mt-10 border-t border-slate-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <p>© {new Date().getFullYear()} منصة نيرس ناو (nursenow). جميع الحقوق محفوظة.</p>
+          <p>© {new Date().getFullYear()} منصة nursenow. جميع الحقوق محفوظة.</p>
           <p>رعاية صحية منزلية آمنة وموثوقة</p>
         </div>
       </div>

@@ -48,7 +48,7 @@ export default function LoginPage() {
           <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-600 to-sky-600 text-white shadow-md">
             <HeartPulse className="h-8 w-8" />
           </div>
-          <h1 className="text-2xl font-extrabold text-slate-900">بوابة إدارة نيرس ناو</h1>
+          <h1 className="text-2xl font-extrabold text-slate-900">بوابة إدارة nursenow</h1>
           <p className="mt-1 text-sm text-slate-600">
             تسجيل دخول الموظفين والإدارة
           </p>
