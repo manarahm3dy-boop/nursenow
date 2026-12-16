@@ -1,7 +1,8 @@
-import { and, asc, eq, isNull, sql } from "drizzle-orm";
+import { and, asc, eq, gte, isNull, lte, ne, sql } from "drizzle-orm";
 import { db } from "@/db";
-import { orders, orderStatusHistory, patients, services } from "@/db/schema";
+import { nurses, orders, orderStatusHistory, patients, services } from "@/db/schema";
 import { generateOrderNumber, normalizePhone } from "@/lib/utils";
+import { createNotification } from "@/lib/notifications";
 
 export interface CreateOrderInput {
   customerName?: string;
@@ -10,10 +11,42 @@ export interface CreateOrderInput {
   secondaryPhone?: string;
   address: string;
   serviceId: string;
+  nurseId?: string | null;
+  userId?: string | null;
   scheduledAt: string | Date;
   notes?: string;
+  paymentMethod?: "ORANGE_CASH" | "CASH_ON_VISIT";
   createdByUserId?: string | null;
   allowInactiveService?: boolean;
+}
+
+export async function checkNurseSlotConflict(
+  nurseId: string,
+  scheduledDate: Date,
+  excludeOrderId?: string
+): Promise<boolean> {
+  const windowStart = new Date(scheduledDate.getTime() - 59 * 60 * 1000);
+  const windowEnd = new Date(scheduledDate.getTime() + 59 * 60 * 1000);
+
+  const conditions = [
+    eq(orders.nurseId, nurseId),
+    isNull(orders.deletedAt),
+    ne(orders.status, "CANCELLED"),
+    gte(orders.scheduledAt, windowStart),
+    lte(orders.scheduledAt, windowEnd),
+  ];
+
+  if (excludeOrderId) {
+    conditions.push(ne(orders.id, excludeOrderId));
+  }
+
+  const conflict = await db
+    .select({ id: orders.id })
+    .from(orders)
+    .where(and(...conditions))
+    .limit(1);
+
+  return conflict.length > 0;
 }
 
 export async function createOrderWithPatient(input: CreateOrderInput) {
@@ -44,10 +77,26 @@ export async function createOrderWithPatient(input: CreateOrderInput) {
     throw new Error("INVALID_DATE");
   }
 
+  if (input.nurseId) {
+    const nurse = await db.query.nurses.findFirst({
+      where: and(
+        eq(nurses.id, input.nurseId),
+        eq(nurses.isActive, true),
+        isNull(nurses.deletedAt)
+      ),
+    });
+    if (!nurse) {
+      throw new Error("NURSE_NOT_FOUND");
+    }
+    const hasConflict = await checkNurseSlotConflict(input.nurseId, scheduledDate);
+    if (hasConflict) {
+      throw new Error("DOUBLE_BOOKING");
+    }
+  }
+
   const now = new Date();
   const priceNum = Number(service.price);
 
-  // Match patient by normalized primary phone
   let patient = await db.query.patients.findFirst({
     where: eq(patients.primaryPhone, normalizedPhone),
   });
@@ -85,7 +134,6 @@ export async function createOrderWithPatient(input: CreateOrderInput) {
     patient = updatedPatient;
   }
 
-  // Generate unique order number
   let orderNumber = generateOrderNumber();
   const existingOrder = await db.query.orders.findFirst({
     where: eq(orders.orderNumber, orderNumber),
@@ -100,7 +148,9 @@ export async function createOrderWithPatient(input: CreateOrderInput) {
     .values({
       orderNumber,
       patientId: patient.id,
+      userId: input.userId ?? null,
       serviceId: service.id,
+      nurseId: input.nurseId || null,
       customerName: (input.customerName || input.patientName).trim(),
       patientName: input.patientName.trim(),
       phone: normalizedPhone,
@@ -111,6 +161,8 @@ export async function createOrderWithPatient(input: CreateOrderInput) {
       scheduledAt: scheduledDate,
       notes: input.notes?.trim() || null,
       status: "NEW",
+      paymentMethod: input.paymentMethod || "ORANGE_CASH",
+      paymentStatus: "PENDING",
     })
     .returning();
 
@@ -119,7 +171,17 @@ export async function createOrderWithPatient(input: CreateOrderInput) {
     fromStatus: null,
     toStatus: "NEW",
     changedById: input.createdByUserId ?? null,
-    note: "تم إنشاء الطلب",
+    note: "تم إنشاء الحجز",
+  });
+
+  await createNotification({
+    userId: null,
+    type: "NEW_BOOKING",
+    titleAr: `حجز جديد ${orderNumber}`,
+    titleEn: `New Booking ${orderNumber}`,
+    messageAr: `طلب خدمة ${service.name} للمريض ${input.patientName}`,
+    messageEn: `New booking for ${service.nameEn || service.name} (${input.patientName})`,
+    link: "/admin/orders",
   });
 
   return { order: createdOrder, patient, service };

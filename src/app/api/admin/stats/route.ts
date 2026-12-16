@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
-import { and, desc, eq, gte, isNull, sql } from "drizzle-orm";
+import { and, asc, desc, eq, gte, isNull, ne, sql } from "drizzle-orm";
 import { db } from "@/db";
-import { orders, patients, services } from "@/db/schema";
+import { nurses, orders, patients, payments, services } from "@/db/schema";
 import { requireApiPermission } from "@/lib/auth";
 
 export async function GET(req: NextRequest) {
@@ -30,9 +30,14 @@ export async function GET(req: NextRequest) {
     const allOrders = await db
       .select({
         id: orders.id,
+        orderNumber: orders.orderNumber,
+        patientName: orders.patientName,
+        phone: orders.phone,
         status: orders.status,
+        paymentStatus: orders.paymentStatus,
         priceSnapshot: orders.priceSnapshot,
         serviceNameSnapshot: orders.serviceNameSnapshot,
+        scheduledAt: orders.scheduledAt,
         createdAt: orders.createdAt,
       })
       .from(orders)
@@ -41,67 +46,86 @@ export async function GET(req: NextRequest) {
 
     let totalOrders = 0;
     let newOrders = 0;
-    let inProgressOrders = 0;
+    let confirmedOrders = 0;
     let completedOrders = 0;
     let cancelledOrders = 0;
-    let totalValue = 0;
 
     const statusCounts: Record<string, number> = {
       NEW: 0,
       UNDER_REVIEW: 0,
-      CONTACTED: 0,
       CONFIRMED: 0,
+      NURSE_ASSIGNED: 0,
       IN_PROGRESS: 0,
       COMPLETED: 0,
       CANCELLED: 0,
     };
 
-    const serviceCounts = new Map<string, { name: string; count: number; revenue: number }>();
+    const serviceCounts = new Map<string, { name: string; count: number }>();
 
     for (const o of allOrders) {
       totalOrders += 1;
       statusCounts[o.status] = (statusCounts[o.status] || 0) + 1;
-      const price = Number(o.priceSnapshot) || 0;
-
-      if (o.status !== "CANCELLED") {
-        totalValue += price;
-      }
 
       if (o.status === "NEW") newOrders += 1;
+      else if (o.status === "CONFIRMED" || o.status === "NURSE_ASSIGNED") confirmedOrders += 1;
       else if (o.status === "COMPLETED") completedOrders += 1;
       else if (o.status === "CANCELLED") cancelledOrders += 1;
-      else inProgressOrders += 1; // UNDER_REVIEW, CONTACTED, CONFIRMED, IN_PROGRESS
 
       const svc = serviceCounts.get(o.serviceNameSnapshot) || {
         name: o.serviceNameSnapshot,
         count: 0,
-        revenue: 0,
       };
       svc.count += 1;
-      if (o.status !== "CANCELLED") svc.revenue += price;
       serviceCounts.set(o.serviceNameSnapshot, svc);
     }
 
-    // 7-day and 30-day daily series
+    // Revenue: ONLY verified PAID payments count as revenue!
+    const paidPayments = await db
+      .select({
+        amount: payments.amount,
+        reviewedAt: payments.reviewedAt,
+        createdAt: payments.createdAt,
+      })
+      .from(payments)
+      .where(eq(payments.status, "PAID"));
+
+    const totalRevenue = paidPayments.reduce((sum, p) => sum + (Number(p.amount) || 0), 0);
+
+    const [{ pendingPaymentsCount, pendingPaymentsAmount }] = await db
+      .select({
+        pendingPaymentsCount: sql<number>`count(*)::int`,
+        pendingPaymentsAmount: sql<number>`coalesce(sum(${orders.priceSnapshot}), 0)::float`,
+      })
+      .from(orders)
+      .where(
+        and(
+          isNull(orders.deletedAt),
+          ne(orders.status, "CANCELLED"),
+          sql`${orders.paymentStatus} IN ('PENDING', 'UNDER_REVIEW')`
+        )
+      );
+
     const buildDailySeries = (days: number) => {
-      const series: { date: string; label: string; count: number; value: number }[] = [];
-      const map = new Map<string, { count: number; value: number }>();
+      const series: { date: string; label: string; count: number; revenue: number }[] = [];
+      const map = new Map<string, { count: number; revenue: number }>();
 
       for (let i = days - 1; i >= 0; i--) {
         const d = new Date(now.getTime() - i * 24 * 60 * 60 * 1000);
         const key = d.toISOString().slice(0, 10);
-        map.set(key, { count: 0, value: 0 });
+        map.set(key, { count: 0, revenue: 0 });
       }
 
       for (const o of allOrders) {
         const key = new Date(o.createdAt).toISOString().slice(0, 10);
         const entry = map.get(key);
-        if (entry) {
-          entry.count += 1;
-          if (o.status !== "CANCELLED") {
-            entry.value += Number(o.priceSnapshot) || 0;
-          }
-        }
+        if (entry) entry.count += 1;
+      }
+
+      for (const p of paidPayments) {
+        const dt = p.reviewedAt || p.createdAt;
+        const key = new Date(dt).toISOString().slice(0, 10);
+        const entry = map.get(key);
+        if (entry) entry.revenue += Number(p.amount) || 0;
       }
 
       for (const [date, val] of map.entries()) {
@@ -110,19 +134,44 @@ export async function GET(req: NextRequest) {
           month: "short",
           day: "numeric",
         }).format(d);
-        series.push({ date, label, count: val.count, value: val.value });
+        series.push({ date, label, count: val.count, revenue: val.revenue });
       }
       return series;
     };
 
-    const [{ count: totalPatients }] = await db
+    const [{ count: totalCustomers }] = await db
       .select({ count: sql<number>`count(*)::int` })
       .from(patients);
+
+    const [{ count: totalNurses }] = await db
+      .select({ count: sql<number>`count(*)::int` })
+      .from(nurses)
+      .where(and(eq(nurses.isActive, true), isNull(nurses.deletedAt)));
 
     const [{ count: activeServices }] = await db
       .select({ count: sql<number>`count(*)::int` })
       .from(services)
       .where(and(eq(services.isActive, true), isNull(services.deletedAt)));
+
+    const upcomingCalendar = await db
+      .select({
+        id: orders.id,
+        orderNumber: orders.orderNumber,
+        patientName: orders.patientName,
+        serviceNameSnapshot: orders.serviceNameSnapshot,
+        scheduledAt: orders.scheduledAt,
+        status: orders.status,
+      })
+      .from(orders)
+      .where(
+        and(
+          isNull(orders.deletedAt),
+          ne(orders.status, "CANCELLED"),
+          gte(orders.scheduledAt, new Date(now.getTime() - 2 * 60 * 60 * 1000))
+        )
+      )
+      .orderBy(asc(orders.scheduledAt))
+      .limit(6);
 
     const topServices = Array.from(serviceCounts.values())
       .sort((a, b) => b.count - a.count)
@@ -132,12 +181,15 @@ export async function GET(req: NextRequest) {
       kpis: {
         totalOrders,
         newOrders,
-        inProgressOrders,
+        confirmedOrders,
         completedOrders,
         cancelledOrders,
-        totalPatients,
+        totalNurses,
+        totalCustomers,
         activeServices,
-        totalValue,
+        totalRevenue,
+        pendingPaymentsCount,
+        pendingPaymentsAmount,
       },
       charts: {
         last7Days: buildDailySeries(7),
@@ -148,6 +200,8 @@ export async function GET(req: NextRequest) {
           count,
         })),
       },
+      recentBookings: allOrders.slice(0, 8),
+      upcomingCalendar,
     });
   } catch (err) {
     console.error("Stats error:", err);

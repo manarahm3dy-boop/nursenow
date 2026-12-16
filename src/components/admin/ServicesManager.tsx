@@ -13,7 +13,8 @@ import {
   CheckCircle2,
   XCircle,
 } from "lucide-react";
-import { Input, Textarea } from "@/components/ui/input";
+import { Input, Select, Textarea } from "@/components/ui/input";
+import { MedicalIcon, MEDICAL_ICON_OPTIONS } from "@/components/MedicalIcon";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Modal } from "@/components/ui/modal";
@@ -23,9 +24,13 @@ import { formatCurrency } from "@/lib/utils";
 interface ServiceRow {
   id: string;
   name: string;
+  nameEn?: string | null;
   shortDescription: string | null;
+  shortDescriptionEn?: string | null;
   description: string;
+  descriptionEn?: string | null;
   imageUrl: string | null;
+  iconName?: string | null;
   price: string;
   duration: string | null;
   details: string[];
@@ -37,9 +42,13 @@ interface ServiceRow {
 
 const emptyForm = {
   name: "",
+  nameEn: "",
   shortDescription: "",
+  shortDescriptionEn: "",
   description: "",
+  descriptionEn: "",
   imageUrl: "",
+  iconName: "HeartPulse",
   price: "200",
   duration: "",
   detailsText: "",
@@ -98,9 +107,13 @@ export function ServicesManager({
     setEditingId(s.id);
     setForm({
       name: s.name,
+      nameEn: s.nameEn || "",
       shortDescription: s.shortDescription || "",
+      shortDescriptionEn: s.shortDescriptionEn || "",
       description: s.description,
+      descriptionEn: s.descriptionEn || "",
       imageUrl: s.imageUrl || "",
+      iconName: s.iconName || "HeartPulse",
       price: String(Number(s.price)),
       duration: s.duration || "",
       detailsText: Array.isArray(s.details) ? s.details.join("\n") : "",
@@ -143,9 +156,13 @@ export function ServicesManager({
 
       const payload: Record<string, unknown> = {
         name: form.name,
+        nameEn: form.nameEn,
         shortDescription: form.shortDescription,
+        shortDescriptionEn: form.shortDescriptionEn,
         description: form.description,
+        descriptionEn: form.descriptionEn,
         imageUrl: form.imageUrl,
+        iconName: form.iconName,
         duration: form.duration,
         details,
         isActive: form.isActive,
@@ -374,13 +391,40 @@ export function ServicesManager({
       >
         <form onSubmit={handleSave} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="sm:col-span-2">
-              <label className="text-xs font-bold text-slate-700">اسم الخدمة *</label>
+            <div>
+              <label className="text-xs font-bold text-slate-700">اسم الخدمة (عربي) *</label>
               <Input
                 required
                 value={form.name}
                 onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
               />
+            </div>
+            <div>
+              <label className="text-xs font-bold text-slate-700">اسم الخدمة (إنجليزي)</label>
+              <Input
+                dir="ltr"
+                className="text-right"
+                value={form.nameEn}
+                onChange={(e) => setForm((f) => ({ ...f, nameEn: e.target.value }))}
+              />
+            </div>
+            <div>
+              <label className="text-xs font-bold text-slate-700">الأيقونة الطبية</label>
+              <div className="flex items-center gap-2">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF3FF] text-[#087FF5] shrink-0">
+                  <MedicalIcon name={form.iconName} className="h-5 w-5" />
+                </div>
+                <Select
+                  value={form.iconName}
+                  onChange={(e) => setForm((f) => ({ ...f, iconName: e.target.value }))}
+                >
+                  {MEDICAL_ICON_OPTIONS.map((ic) => (
+                    <option key={ic} value={ic}>
+                      {ic}
+                    </option>
+                  ))}
+                </Select>
+              </div>
             </div>
 
             <div>

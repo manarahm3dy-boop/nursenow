@@ -2,11 +2,13 @@ import { NextRequest, NextResponse } from "next/server";
 import { publicOrderSchema } from "@/lib/validators";
 import { createOrderWithPatient } from "@/lib/orders-service";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { getCurrentUser } from "@/lib/auth";
+import { getSiteSettings } from "@/lib/settings";
 
 export async function POST(req: NextRequest) {
   try {
     const ip = getClientIp(req.headers);
-    const rl = checkRateLimit(`public-order:${ip}`, 30, 10 * 60 * 1000); // 30 orders per 10 min per IP
+    const rl = checkRateLimit(`public-order:${ip}`, 30, 10 * 60 * 1000);
     if (!rl.allowed) {
       return NextResponse.json(
         {
@@ -25,6 +27,9 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const currentUser = await getCurrentUser();
+    const settings = await getSiteSettings();
+
     const { order } = await createOrderWithPatient({
       customerName: parsed.data.customerName,
       patientName: parsed.data.patientName,
@@ -32,8 +37,11 @@ export async function POST(req: NextRequest) {
       secondaryPhone: parsed.data.secondaryPhone,
       address: parsed.data.address,
       serviceId: parsed.data.serviceId,
+      nurseId: parsed.data.nurseId || null,
+      userId: currentUser?.id ?? null,
       scheduledAt: parsed.data.scheduledAt,
       notes: parsed.data.notes,
+      paymentMethod: parsed.data.paymentMethod,
       allowInactiveService: false,
     });
 
@@ -41,12 +49,16 @@ export async function POST(req: NextRequest) {
       {
         success: true,
         orderNumber: order.orderNumber,
+        walletNumber: settings.orange_cash_wallet || "01224274670",
         order: {
           id: order.id,
           orderNumber: order.orderNumber,
           serviceName: order.serviceNameSnapshot,
           price: order.priceSnapshot,
           scheduledAt: order.scheduledAt,
+          status: order.status,
+          paymentMethod: order.paymentMethod,
+          paymentStatus: order.paymentStatus,
         },
       },
       { status: 201 }
@@ -57,6 +69,18 @@ export async function POST(req: NextRequest) {
         return NextResponse.json(
           { error: "الخدمة المختارة غير متاحة حاليًا" },
           { status: 404 }
+        );
+      }
+      if (err.message === "NURSE_NOT_FOUND") {
+        return NextResponse.json(
+          { error: "الممرض المختار غير متاح حاليًا" },
+          { status: 404 }
+        );
+      }
+      if (err.message === "DOUBLE_BOOKING") {
+        return NextResponse.json(
+          { error: "هذا الموعد محجوز بالفعل لهذا الممرض. يرجى اختيار وقت آخر." },
+          { status: 409 }
         );
       }
       if (err.message === "INVALID_PHONE") {

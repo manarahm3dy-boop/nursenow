@@ -3,12 +3,19 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { HeartPulse, Lock, Mail, Loader2, ArrowRight } from "lucide-react";
+import { Lock, Mail, Loader2, ArrowRight, ArrowLeft } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { BrandLogo } from "@/components/BrandLogo";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { useLanguage } from "@/lib/i18n";
 
 export default function LoginPage() {
   const router = useRouter();
+  const { lang } = useLanguage();
+  const isAr = lang === "ar";
+  const BackArrow = isAr ? ArrowRight : ArrowLeft;
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -28,35 +35,47 @@ export default function LoginPage() {
 
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error || "بيانات الدخول غير صحيحة");
+        setError(data.error || (isAr ? "بيانات الدخول غير صحيحة" : "Invalid credentials"));
         return;
       }
 
-      router.push("/admin");
+      if (data.user?.role === "CUSTOMER") {
+        router.push("/profile");
+      } else {
+        router.push("/admin");
+      }
       router.refresh();
     } catch {
-      setError("حدث خطأ في الاتصال بالخادم");
+      setError(isAr ? "حدث خطأ في الاتصال بالخادم" : "Connection error");
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-teal-50 via-slate-50 to-sky-50 p-4">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#EAF3FF] via-white to-[#EAF3FF]/60 p-4">
       <div className="w-full max-w-md space-y-6">
-        <div className="text-center">
-          <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-600 to-sky-600 text-white shadow-md">
-            <HeartPulse className="h-8 w-8" />
+        <div className="flex justify-center">
+          <LanguageSwitcher />
+        </div>
+
+        <div className="text-center space-y-2">
+          <div className="flex justify-center">
+            <BrandLogo size="lg" />
           </div>
-          <h1 className="text-2xl font-extrabold text-slate-900">بوابة إدارة nursenow</h1>
-          <p className="mt-1 text-sm text-slate-600">
-            تسجيل دخول الموظفين والإدارة
+          <h1 className="text-2xl font-extrabold text-[#111827] pt-2">
+            {isAr ? "تسجيل الدخول" : "Sign In"}
+          </h1>
+          <p className="text-sm text-[#26364A]">
+            {isAr
+              ? "بوابة العملاء وإدارة Nurse Now"
+              : "Customer & Staff Portal"}
           </p>
         </div>
 
         <form
           onSubmit={handleSubmit}
-          className="rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-8 shadow-sm space-y-5"
+          className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm space-y-5"
         >
           {error && (
             <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-700">
@@ -65,9 +84,9 @@ export default function LoginPage() {
           )}
 
           <div className="space-y-1.5">
-            <label className="text-sm font-bold text-slate-700 flex items-center gap-1.5">
-              <Mail className="h-4 w-4 text-teal-600" />
-              البريد الإلكتروني
+            <label className="text-sm font-bold text-[#111827] flex items-center gap-1.5">
+              <Mail className="h-4 w-4 text-[#087FF5]" />
+              {isAr ? "البريد الإلكتروني" : "Email Address"}
             </label>
             <Input
               required
@@ -76,15 +95,23 @@ export default function LoginPage() {
               className="text-right"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="name@nursenow.sa"
+              placeholder="name@example.com"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-sm font-bold text-slate-700 flex items-center gap-1.5">
-              <Lock className="h-4 w-4 text-teal-600" />
-              كلمة المرور
-            </label>
+            <div className="flex items-center justify-between">
+              <label className="text-sm font-bold text-[#111827] flex items-center gap-1.5">
+                <Lock className="h-4 w-4 text-[#087FF5]" />
+                {isAr ? "كلمة المرور" : "Password"}
+              </label>
+              <Link
+                href="/forgot-password"
+                className="text-xs font-bold text-[#087FF5] hover:underline"
+              >
+                {isAr ? "نسيت كلمة المرور؟" : "Forgot password?"}
+              </Link>
+            </div>
             <Input
               required
               type="password"
@@ -100,21 +127,30 @@ export default function LoginPage() {
             {loading ? (
               <>
                 <Loader2 className="h-5 w-5 animate-spin" />
-                جاري تسجيل الدخول...
+                {isAr ? "جاري تسجيل الدخول..." : "Signing in..."}
               </>
-            ) : (
+            ) : isAr ? (
               "تسجيل الدخول"
+            ) : (
+              "Sign In"
             )}
           </Button>
+
+          <p className="text-center text-xs text-[#26364A]">
+            {isAr ? "ليس لديك حساب عميل؟" : "Don't have an account?"}{" "}
+            <Link href="/register" className="font-bold text-[#087FF5] hover:underline">
+              {isAr ? "إنشاء حساب جديد" : "Create Account"}
+            </Link>
+          </p>
         </form>
 
         <div className="text-center">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-teal-700"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#26364A] hover:text-[#087FF5]"
           >
-            <ArrowRight className="h-4 w-4" />
-            العودة إلى الموقع الرئيسي
+            <BackArrow className="h-4 w-4" />
+            {isAr ? "العودة إلى الموقع الرئيسي" : "Back to Home"}
           </Link>
         </div>
       </div>

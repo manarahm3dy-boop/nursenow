@@ -62,10 +62,13 @@ export interface AuthUser {
   name: string;
   email: string;
   phone: string | null;
+  address: string | null;
+  preferredLanguage: string;
   isActive: boolean;
   roleId: string;
   roleName: string;
   roleLabelAr: string;
+  roleLabelEn: string | null;
   permissions: string[];
   sessionId: string;
 }
@@ -140,11 +143,14 @@ export async function getCurrentUser(): Promise<AuthUser | null> {
         name: users.name,
         email: users.email,
         phone: users.phone,
+        address: users.address,
+        preferredLanguage: users.preferredLanguage,
         isActive: users.isActive,
         deletedAt: users.deletedAt,
         roleId: roles.id,
         roleName: roles.name,
         roleLabelAr: roles.labelAr,
+        roleLabelEn: roles.labelEn,
       })
       .from(sessions)
       .innerJoin(users, eq(sessions.userId, users.id))
@@ -199,10 +205,13 @@ export async function getCurrentUser(): Promise<AuthUser | null> {
       name: row.name,
       email: row.email,
       phone: row.phone,
+      address: row.address,
+      preferredLanguage: row.preferredLanguage || "ar",
       isActive: row.isActive,
       roleId: row.roleId,
       roleName: row.roleName,
       roleLabelAr: row.roleLabelAr,
+      roleLabelEn: row.roleLabelEn,
       permissions: effectivePerms,
       sessionId: row.sessionId,
     };

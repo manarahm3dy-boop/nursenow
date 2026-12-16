@@ -49,10 +49,14 @@ export async function POST(req: NextRequest) {
       .insert(services)
       .values({
         name: data.name,
+        nameEn: data.nameEn || null,
         slug: slugify(data.name),
         shortDescription: data.shortDescription || null,
+        shortDescriptionEn: data.shortDescriptionEn || null,
         description: data.description,
+        descriptionEn: data.descriptionEn || null,
         imageUrl: data.imageUrl || null,
+        iconName: data.iconName || "HeartPulse",
         price: data.price.toFixed(2),
         duration: data.duration || null,
         details: data.details,

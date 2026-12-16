@@ -1,4 +1,5 @@
-import React from "react";
+import React, { Suspense } from "react";
+import { redirect } from "next/navigation";
 import { requireAuth } from "@/lib/auth";
 import { AdminShell } from "@/components/admin/AdminShell";
 
@@ -10,5 +11,13 @@ export default async function AdminLayout({
   children: React.ReactNode;
 }) {
   const user = await requireAuth();
-  return <AdminShell user={user}>{children}</AdminShell>;
+  if (user.roleName === "CUSTOMER") {
+    redirect("/profile");
+  }
+
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#EAF3FF]/40" />}>
+      <AdminShell user={user}>{children}</AdminShell>
+    </Suspense>
+  );
 }

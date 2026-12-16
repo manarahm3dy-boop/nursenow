@@ -6,6 +6,8 @@ import { hasPermission, requireApiPermission } from "@/lib/auth";
 import { adminUpdateOrderSchema, changeOrderStatusSchema } from "@/lib/validators";
 import { normalizePhone } from "@/lib/utils";
 import { logActivity } from "@/lib/activity";
+import { checkNurseSlotConflict } from "@/lib/orders-service";
+import { createNotification } from "@/lib/notifications";
 
 export async function GET(
   _req: NextRequest,
@@ -21,8 +23,10 @@ export async function GET(
     where: and(eq(orders.id, id), isNull(orders.deletedAt)),
     with: {
       assignedTo: { columns: { id: true, name: true, email: true } },
+      nurse: { columns: { id: true, name: true, nameEn: true, specialty: true } },
       patient: true,
       service: true,
+      payments: { orderBy: (p, { desc: d }) => [d(p.createdAt)] },
       statusHistory: {
         orderBy: [desc(orderStatusHistory.createdAt)],
         with: { changedBy: { columns: { id: true, name: true } } },
@@ -35,7 +39,7 @@ export async function GET(
   });
 
   if (!order) {
-    return NextResponse.json({ error: "الطلب غير موجود" }, { status: 404 });
+    return NextResponse.json({ error: "الحجز غير موجود" }, { status: 404 });
   }
 
   return NextResponse.json({ order });
@@ -57,7 +61,7 @@ export async function PATCH(
     });
 
     if (!existing) {
-      return NextResponse.json({ error: "الطلب غير موجود" }, { status: 404 });
+      return NextResponse.json({ error: "الحجز غير موجود" }, { status: 404 });
     }
 
     const body = await req.json();
@@ -66,7 +70,7 @@ export async function PATCH(
     if (body.status !== undefined && body.status !== existing.status) {
       if (!hasPermission(auth.user, "orders.change_status")) {
         return NextResponse.json(
-          { error: "ليس لديك صلاحية تغيير حالة الطلب" },
+          { error: "ليس لديك صلاحية تغيير حالة الحجز" },
           { status: 403 }
         );
       }
@@ -76,7 +80,7 @@ export async function PATCH(
         note: body.statusNote,
       });
       if (!statusParsed.success) {
-        return NextResponse.json({ error: "حالة الطلب غير صالحة" }, { status: 400 });
+        return NextResponse.json({ error: "حالة الحجز غير صالحة" }, { status: 400 });
       }
 
       await db
@@ -92,6 +96,16 @@ export async function PATCH(
         note: statusParsed.data.note || null,
       });
 
+      await createNotification({
+        userId: existing.userId ?? null,
+        type: "BOOKING_STATUS_CHANGED",
+        titleAr: `تحديث حالة الحجز ${existing.orderNumber}`,
+        titleEn: `Booking ${existing.orderNumber} Status Updated`,
+        messageAr: `تم تحديث حالة الحجز إلى ${statusParsed.data.status}`,
+        messageEn: `Booking status changed to ${statusParsed.data.status}`,
+        link: "/profile",
+      });
+
       await logActivity({
         userId: auth.user.id,
         action: "ORDER_STATUS_CHANGED",
@@ -105,7 +119,7 @@ export async function PATCH(
       });
     }
 
-    // General order fields update
+    // General order fields + nurse assignment
     const hasEditFields =
       body.customerName !== undefined ||
       body.patientName !== undefined ||
@@ -114,12 +128,13 @@ export async function PATCH(
       body.address !== undefined ||
       body.scheduledAt !== undefined ||
       body.notes !== undefined ||
-      body.assignedToId !== undefined;
+      body.assignedToId !== undefined ||
+      body.nurseId !== undefined;
 
     if (hasEditFields) {
       if (!hasPermission(auth.user, "orders.edit")) {
         return NextResponse.json(
-          { error: "ليس لديك صلاحية تعديل بيانات الطلب" },
+          { error: "ليس لديك صلاحية تعديل بيانات الحجز" },
           { status: 403 }
         );
       }
@@ -133,6 +148,20 @@ export async function PATCH(
       }
 
       const d = parsed.data;
+      const nextNurseId = d.nurseId !== undefined ? d.nurseId : existing.nurseId;
+      const nextScheduled =
+        d.scheduledAt !== undefined ? new Date(d.scheduledAt) : existing.scheduledAt;
+
+      if (nextNurseId) {
+        const conflict = await checkNurseSlotConflict(nextNurseId, nextScheduled, id);
+        if (conflict) {
+          return NextResponse.json(
+            { error: "الممرض المختار لديه حجز آخر متعارض في نفس التوقيت" },
+            { status: 409 }
+          );
+        }
+      }
+
       await db
         .update(orders)
         .set({
@@ -146,16 +175,29 @@ export async function PATCH(
           ...(d.scheduledAt !== undefined ? { scheduledAt: new Date(d.scheduledAt) } : {}),
           ...(d.notes !== undefined ? { notes: d.notes } : {}),
           ...(d.assignedToId !== undefined ? { assignedToId: d.assignedToId } : {}),
+          ...(d.nurseId !== undefined ? { nurseId: d.nurseId } : {}),
           updatedAt: new Date(),
         })
         .where(eq(orders.id, id));
+
+      if (d.nurseId && d.nurseId !== existing.nurseId) {
+        await createNotification({
+          userId: existing.userId ?? null,
+          type: "NURSE_ASSIGNED",
+          titleAr: `تعيين ممرض للحجز ${existing.orderNumber}`,
+          titleEn: `Nurse Assigned to ${existing.orderNumber}`,
+          messageAr: `تم تعيين ممرض مختص لتنفيذ زيارتك المنزلية`,
+          messageEn: `A licensed nurse has been assigned to your booking`,
+          link: "/profile",
+        });
+      }
 
       await logActivity({
         userId: auth.user.id,
         action: "ORDER_UPDATED",
         entityType: "order",
         entityId: id,
-        details: { orderNumber: existing.orderNumber },
+        details: { orderNumber: existing.orderNumber, nurseId: d.nurseId },
       });
     }
 
@@ -163,13 +205,14 @@ export async function PATCH(
       where: eq(orders.id, id),
       with: {
         assignedTo: { columns: { id: true, name: true, email: true } },
+        nurse: { columns: { id: true, name: true, nameEn: true, specialty: true } },
       },
     });
 
     return NextResponse.json({ order: updated });
   } catch (err) {
     console.error("Update order error:", err);
-    return NextResponse.json({ error: "تعذر تحديث الطلب" }, { status: 500 });
+    return NextResponse.json({ error: "تعذر تحديث الحجز" }, { status: 500 });
   }
 }
 
@@ -188,7 +231,7 @@ export async function DELETE(
       where: and(eq(orders.id, id), isNull(orders.deletedAt)),
     });
     if (!existing) {
-      return NextResponse.json({ error: "الطلب غير موجود" }, { status: 404 });
+      return NextResponse.json({ error: "الحجز غير موجود" }, { status: 404 });
     }
 
     await db
@@ -196,7 +239,6 @@ export async function DELETE(
       .set({ deletedAt: new Date(), updatedAt: new Date() })
       .where(eq(orders.id, id));
 
-    // Recalculate patient totals
     const [{ totalCount, totalSum }] = await db
       .select({
         totalCount: sql<number>`count(*)::int`,
@@ -225,6 +267,6 @@ export async function DELETE(
     return NextResponse.json({ success: true });
   } catch (err) {
     console.error("Delete order error:", err);
-    return NextResponse.json({ error: "تعذر حذف الطلب" }, { status: 500 });
+    return NextResponse.json({ error: "تعذر حذف الحجز" }, { status: 500 });
   }
 }

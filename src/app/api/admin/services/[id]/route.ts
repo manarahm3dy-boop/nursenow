@@ -73,11 +73,19 @@ export async function PATCH(
       .update(services)
       .set({
         ...(data.name !== undefined ? { name: data.name } : {}),
+        ...(data.nameEn !== undefined ? { nameEn: data.nameEn || null } : {}),
         ...(data.shortDescription !== undefined
           ? { shortDescription: data.shortDescription || null }
           : {}),
+        ...(data.shortDescriptionEn !== undefined
+          ? { shortDescriptionEn: data.shortDescriptionEn || null }
+          : {}),
         ...(data.description !== undefined ? { description: data.description } : {}),
+        ...(data.descriptionEn !== undefined
+          ? { descriptionEn: data.descriptionEn || null }
+          : {}),
         ...(data.imageUrl !== undefined ? { imageUrl: data.imageUrl || null } : {}),
+        ...(data.iconName !== undefined ? { iconName: data.iconName } : {}),
         ...(data.price !== undefined ? { price: data.price.toFixed(2) } : {}),
         ...(data.duration !== undefined ? { duration: data.duration || null } : {}),
         ...(data.details !== undefined ? { details: data.details } : {}),

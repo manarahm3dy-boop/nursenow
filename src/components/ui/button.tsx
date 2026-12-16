@@ -3,15 +3,16 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087FF5] disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
   {
     variants: {
       variant: {
-        default: "bg-teal-600 text-white hover:bg-teal-700 shadow-sm",
-        secondary: "bg-sky-600 text-white hover:bg-sky-700 shadow-sm",
+        default:
+          "bg-[#087FF5] text-white hover:bg-[#0668CC] shadow-[0_4px_14px_rgba(8,127,245,0.28)]",
+        secondary: "bg-[#26364A] text-white hover:bg-[#111827] shadow-sm",
         outline:
-          "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 hover:text-slate-900",
-        ghost: "text-slate-700 hover:bg-slate-100 hover:text-slate-900",
+          "border border-slate-200 bg-white text-[#111827] hover:bg-[#EAF3FF] hover:border-[#087FF5]/40",
+        ghost: "text-[#26364A] hover:bg-[#EAF3FF] hover:text-[#087FF5]",
         destructive: "bg-rose-600 text-white hover:bg-rose-700 shadow-sm",
       },
       size: {

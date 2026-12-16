@@ -1,20 +1,39 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { ToastProvider } from "@/components/ui/toast";
+import { LanguageProvider } from "@/lib/i18n";
+import { getServerLang } from "@/lib/server-lang";
+import { PwaRegistrar } from "@/components/PwaRegistrar";
 
 export const metadata: Metadata = {
-  title: "nursenow — خدمات التمريض والرعاية الصحية المنزلية",
+  title: "Nurse Now — خدمات التمريض والرعاية الصحية المنزلية",
   description:
-    "منصة nursenow لتقديم خدمات التمريض والرعاية الصحية المنزلية بأعلى معايير الجودة والأمان عبر طاقم تمريضي مرخص ومؤهل.",
+    "خدمات تمريض منزلي في الإسكندرية، لنقدم لك الرعاية التي تحتاجها بكل اهتمام واحترافية.",
+  manifest: "/manifest.json",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "Nurse Now",
+  },
+  icons: {
+    icon: "/icon-192.svg",
+    apple: "/icon-192.svg",
+  },
 };
 
-export default function RootLayout({
+export const viewport: Viewport = {
+  themeColor: "#087FF5",
+};
+
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const lang = await getServerLang();
+
   return (
-    <html lang="ar" dir="rtl">
+    <html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -23,8 +42,13 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-screen bg-slate-50 text-slate-900 antialiased font-sans">
-        <ToastProvider>{children}</ToastProvider>
+      <body className="min-h-screen bg-white text-[#111827] antialiased font-sans">
+        <LanguageProvider initialLang={lang}>
+          <ToastProvider>
+            <PwaRegistrar />
+            {children}
+          </ToastProvider>
+        </LanguageProvider>
       </body>
     </html>
   );

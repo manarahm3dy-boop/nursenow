@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { and, desc, eq, gte, ilike, isNull, lte, or } from "drizzle-orm";
 import { db } from "@/db";
-import { orders, users } from "@/db/schema";
+import { orders, nurses, users } from "@/db/schema";
 import { requireApiPermission } from "@/lib/auth";
 import { publicOrderSchema } from "@/lib/validators";
 import { createOrderWithPatient } from "@/lib/orders-service";
@@ -61,6 +61,7 @@ export async function GET(req: NextRequest) {
       orderBy: [desc(orders.createdAt)],
       with: {
         assignedTo: { columns: { id: true, name: true, email: true } },
+        nurse: { columns: { id: true, name: true, nameEn: true, specialty: true } },
         patient: { columns: { id: true, name: true, primaryPhone: true } },
       },
       limit: 200,
@@ -71,7 +72,12 @@ export async function GET(req: NextRequest) {
       .from(users)
       .where(and(eq(users.isActive, true), isNull(users.deletedAt)));
 
-    return NextResponse.json({ orders: items, staff });
+    const activeNurses = await db
+      .select({ id: nurses.id, name: nurses.name, nameEn: nurses.nameEn, specialty: nurses.specialty })
+      .from(nurses)
+      .where(and(eq(nurses.isActive, true), isNull(nurses.deletedAt)));
+
+    return NextResponse.json({ orders: items, staff, nurses: activeNurses });
   } catch (err) {
     console.error("List orders error:", err);
     return NextResponse.json({ error: "تعذر تحميل الطلبات" }, { status: 500 });

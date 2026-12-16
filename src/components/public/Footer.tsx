@@ -1,89 +1,122 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
-import { HeartPulse, Phone, Mail, MapPin, Clock } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, MessageCircle } from "lucide-react";
+import { BrandLogo } from "@/components/BrandLogo";
+import { useLanguage } from "@/lib/i18n";
 
-export function Footer() {
+export function Footer({ whatsappNumber = "01224274670" }: { whatsappNumber?: string }) {
+  const { lang, t } = useLanguage();
+  const waIntl = whatsappNumber.startsWith("0")
+    ? `2${whatsappNumber}`
+    : whatsappNumber;
+
   return (
-    <footer className="border-t border-slate-200 bg-slate-900 text-slate-300">
+    <footer className="border-t border-slate-800 bg-[#26364A] text-slate-300">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
           <div className="space-y-4">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-600 text-white">
-                <HeartPulse className="h-6 w-6" />
-              </div>
-              <div>
-                <span className="block text-lg font-bold text-white">nursenow</span>
-                <span className="block text-xs text-teal-400">للرعاية الصحية المنزلية</span>
-              </div>
-            </div>
-            <p className="text-sm leading-relaxed text-slate-400">
-              منصة رائدة في تقديم خدمات التمريض والرعاية الصحية المنزلية على مدار الساعة
-              بإشراف نخبة من الممرضين والممارسين الصحيين المرخصين.
+            <BrandLogo dark />
+            <p className="text-sm leading-relaxed text-slate-300">
+              {lang === "ar"
+                ? "خدمات تمريض منزلي في الإسكندرية، لنقدم لك الرعاية التي تحتاجها بكل اهتمام واحترافية."
+                : "Professional home nursing services in Alexandria, delivering clinical care right to your home."}
             </p>
           </div>
 
           <div>
-            <h3 className="mb-4 text-sm font-bold text-white">روابط سريعة</h3>
+            <h3 className="mb-4 text-sm font-bold text-white">
+              {lang === "ar" ? "روابط سريعة" : "Quick Links"}
+            </h3>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <Link href="/" className="hover:text-teal-400 transition-colors">
-                  الرئيسية
+                <Link href="/" className="hover:text-[#36B6FF] transition-colors">
+                  {t.nav.home}
                 </Link>
               </li>
               <li>
-                <Link href="/services" className="hover:text-teal-400 transition-colors">
-                  جميع الخدمات والأسعار
+                <Link href="/services" className="hover:text-[#36B6FF] transition-colors">
+                  {t.nav.services}
                 </Link>
               </li>
               <li>
-                <Link href="/order" className="hover:text-teal-400 transition-colors">
-                  طلب خدمة منزلية
+                <Link href="/nurses" className="hover:text-[#36B6FF] transition-colors">
+                  {t.nav.nurses}
                 </Link>
               </li>
               <li>
-                <Link href="/login" className="hover:text-teal-400 transition-colors">
-                  تسجيل دخول الموظفين
+                <Link href="/order" className="hover:text-[#36B6FF] transition-colors">
+                  {t.nav.book}
+                </Link>
+              </li>
+              <li>
+                <Link href="/login" className="hover:text-[#36B6FF] transition-colors">
+                  {t.nav.login}
                 </Link>
               </li>
             </ul>
           </div>
 
           <div>
-            <h3 className="mb-4 text-sm font-bold text-white">معلومات التواصل</h3>
-            <ul className="space-y-3 text-sm text-slate-400">
+            <h3 className="mb-4 text-sm font-bold text-white">
+              {lang === "ar" ? "معلومات التواصل" : "Contact Info"}
+            </h3>
+            <ul className="space-y-3 text-sm text-slate-300">
               <li className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 text-teal-400 shrink-0" />
-                <span dir="ltr">9200 00000</span>
+                <Phone className="h-4 w-4 text-[#36B6FF] shrink-0" />
+                <span dir="ltr">{whatsappNumber}</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 text-teal-400 shrink-0" />
-                <span>care@nursenow.sa</span>
+                <MessageCircle className="h-4 w-4 text-[#36B6FF] shrink-0" />
+                <a
+                  href={`https://wa.me/${waIntl}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#36B6FF]"
+                >
+                  {t.actions.whatsappContact}
+                </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <MapPin className="h-4 w-4 text-teal-400 shrink-0" />
-                <span>الرياض — خدمة منزلية تغطي جميع الأحياء</span>
+                <Mail className="h-4 w-4 text-[#36B6FF] shrink-0" />
+                <span>care@nursenow.eg</span>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <MapPin className="h-4 w-4 text-[#36B6FF] shrink-0" />
+                <span>{lang === "ar" ? "الإسكندرية، مصر" : "Alexandria, Egypt"}</span>
               </li>
             </ul>
           </div>
 
           <div>
-            <h3 className="mb-4 text-sm font-bold text-white">ساعات العمل</h3>
-            <div className="rounded-xl bg-slate-800/80 p-4 border border-slate-700/70 space-y-2">
-              <div className="flex items-center gap-2 text-teal-400 font-semibold text-sm">
+            <h3 className="mb-4 text-sm font-bold text-white">
+              {lang === "ar" ? "ساعات العمل" : "Working Hours"}
+            </h3>
+            <div className="rounded-2xl bg-[#1D2A3A] p-4 border border-slate-700/70 space-y-2">
+              <div className="flex items-center gap-2 text-[#36B6FF] font-semibold text-sm">
                 <Clock className="h-4 w-4" />
-                <span>متاحون 24/7</span>
+                <span>24/7</span>
               </div>
-              <p className="text-xs text-slate-400 leading-relaxed">
-                نستقبل طلبات الرعاية التمريضية المنزلية طوال أيام الأسبوع مع سرعة استجابة فورية.
+              <p className="text-xs text-slate-300 leading-relaxed">
+                {lang === "ar"
+                  ? "نستقبل طلبات الرعاية التمريضية المنزلية في الإسكندرية طوال أيام الأسبوع."
+                  : "Accepting home nursing booking requests across Alexandria 7 days a week."}
               </p>
             </div>
           </div>
         </div>
 
-        <div className="mt-10 border-t border-slate-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <p>© {new Date().getFullYear()} منصة nursenow. جميع الحقوق محفوظة.</p>
-          <p>رعاية صحية منزلية آمنة وموثوقة</p>
+        <div className="mt-10 border-t border-slate-700/60 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+          <p>
+            © {new Date().getFullYear()} Nurse Now.{" "}
+            {lang === "ar" ? "جميع الحقوق محفوظة." : "All rights reserved."}
+          </p>
+          <p>
+            {lang === "ar"
+              ? "رعاية تمريضية منزلية آمنة وموثوقة"
+              : "Safe & Reliable Home Nursing Care"}
+          </p>
         </div>
       </div>
     </footer>

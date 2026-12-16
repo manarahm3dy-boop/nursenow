@@ -20,7 +20,7 @@ import { Badge } from "@/components/ui/badge";
 import { Modal } from "@/components/ui/modal";
 import { useToast } from "@/components/ui/toast";
 import { formatCurrency, formatDateAr } from "@/lib/utils";
-import { ORDER_STATUS_META } from "@/lib/permissions-constants";
+import { ORDER_STATUS_META, PAYMENT_STATUS_META } from "@/lib/permissions-constants";
 
 interface OrderRow {
   id: string;
@@ -36,6 +36,9 @@ interface OrderRow {
   scheduledAt: string;
   notes: string | null;
   status: keyof typeof ORDER_STATUS_META;
+  paymentStatus?: keyof typeof PAYMENT_STATUS_META;
+  nurseId?: string | null;
+  nurse?: { id: string; name: string; nameEn: string | null } | null;
   assignedToId: string | null;
   assignedTo: { id: string; name: string } | null;
   createdAt: string;
@@ -83,6 +86,7 @@ export function OrdersManager({
 
   const [orders, setOrders] = useState<OrderRow[]>([]);
   const [staff, setStaff] = useState<StaffOption[]>([]);
+  const [nurses, setNurses] = useState<{ id: string; name: string }[]>([]);
   const [loading, setLoading] = useState(true);
 
   const [search, setSearch] = useState("");
@@ -123,6 +127,7 @@ export function OrdersManager({
       if (res.ok) {
         setOrders(json.orders || []);
         setStaff(json.staff || []);
+        setNurses(json.nurses || []);
       } else {
         toast(json.error || "تعذر تحميل الطلبات", "error");
       }
@@ -166,6 +171,26 @@ export function OrdersManager({
         return;
       }
       toast("تم تحديث حالة الطلب بنجاح");
+      loadOrders();
+      if (selectedOrder?.id === orderId) openDetails(orderId);
+    } catch {
+      toast("خطأ في الاتصال", "error");
+    }
+  };
+
+  const handleAssignNurse = async (orderId: string, nurseId: string) => {
+    try {
+      const res = await fetch(`/api/admin/orders/${orderId}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nurseId: nurseId || null }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        toast(json.error || "تعذر تعيين الممرض", "error");
+        return;
+      }
+      toast("تم تعيين الممرض بنجاح");
       loadOrders();
       if (selectedOrder?.id === orderId) openDetails(orderId);
     } catch {
@@ -344,7 +369,9 @@ export function OrdersManager({
                   <th className="px-4 py-3.5">الخدمة</th>
                   <th className="px-4 py-3.5">السعر</th>
                   <th className="px-4 py-3.5">موعد الخدمة</th>
+                  <th className="px-4 py-3.5">الممرض</th>
                   <th className="px-4 py-3.5">المسؤول</th>
+                  <th className="px-4 py-3.5">الدفع</th>
                   <th className="px-4 py-3.5">الحالة</th>
                   <th className="px-4 py-3.5 text-left">إجراءات</th>
                 </tr>
@@ -375,6 +402,26 @@ export function OrdersManager({
                       <td className="px-4 py-3.5">
                         {can("orders.edit") ? (
                           <select
+                            value={order.nurseId || ""}
+                            onChange={(e) => handleAssignNurse(order.id, e.target.value)}
+                            className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs"
+                          >
+                            <option value="">غير معين</option>
+                            {nurses.map((nr) => (
+                              <option key={nr.id} value={nr.id}>
+                                {nr.name}
+                              </option>
+                            ))}
+                          </select>
+                        ) : (
+                          <span className="text-xs text-slate-600">
+                            {order.nurse?.name || "غير معين"}
+                          </span>
+                        )}
+                      </td>
+                      <td className="px-4 py-3.5">
+                        {can("orders.edit") ? (
+                          <select
                             value={order.assignedToId || ""}
                             onChange={(e) => handleAssignStaff(order.id, e.target.value)}
                             className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs"
@@ -390,6 +437,15 @@ export function OrdersManager({
                           <span className="text-xs text-slate-600">
                             {order.assignedTo?.name || "غير معين"}
                           </span>
+                        )}
+                      </td>
+                      <td className="px-4 py-3.5">
+                        {order.paymentStatus && PAYMENT_STATUS_META[order.paymentStatus] ? (
+                          <Badge className={PAYMENT_STATUS_META[order.paymentStatus].badgeBg}>
+                            {PAYMENT_STATUS_META[order.paymentStatus].labelAr}
+                          </Badge>
+                        ) : (
+                          "—"
                         )}
                       </td>
                       <td className="px-4 py-3.5">
