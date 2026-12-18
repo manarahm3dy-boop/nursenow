@@ -16,8 +16,8 @@ export const metadata: Metadata = {
     title: "Nurse Now",
   },
   icons: {
-    icon: "/icon-192.svg",
-    apple: "/icon-192.svg",
+    icon: "/icon-192.png",
+    apple: "/icon-192.png",
   },
 };
 

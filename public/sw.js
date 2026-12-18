@@ -1,5 +1,5 @@
-const CACHE_NAME = "nursenow-static-v1";
-const STATIC_ASSETS = ["/manifest.json", "/icon-192.svg", "/icon-512.svg"];
+const CACHE_NAME = "nursenow-static-v2";
+const STATIC_ASSETS = ["/manifest.json", "/icon-192.png", "/icon-512.png", "/logo.jpg"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
