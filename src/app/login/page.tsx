@@ -53,7 +53,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#EAF3FF] via-white to-[#EAF3FF]/60 p-4">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#EEF9F0] via-white to-[#EEF9F0]/60 p-4">
       <div className="w-full max-w-md space-y-6">
         <div className="flex justify-center">
           <LanguageSwitcher />
@@ -66,7 +66,7 @@ export default function LoginPage() {
           <h1 className="text-2xl font-extrabold text-[#111827] pt-2">
             {isAr ? "تسجيل الدخول" : "Sign In"}
           </h1>
-          <p className="text-sm text-[#26364A]">
+          <p className="text-sm text-[#1F3520]">
             {isAr
               ? "بوابة العملاء وإدارة Nurse Now"
               : "Customer & Staff Portal"}
@@ -85,7 +85,7 @@ export default function LoginPage() {
 
           <div className="space-y-1.5">
             <label className="text-sm font-bold text-[#111827] flex items-center gap-1.5">
-              <Mail className="h-4 w-4 text-[#087FF5]" />
+              <Mail className="h-4 w-4 text-[#2E8B57]" />
               {isAr ? "البريد الإلكتروني" : "Email Address"}
             </label>
             <Input
@@ -102,12 +102,12 @@ export default function LoginPage() {
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
               <label className="text-sm font-bold text-[#111827] flex items-center gap-1.5">
-                <Lock className="h-4 w-4 text-[#087FF5]" />
+                <Lock className="h-4 w-4 text-[#2E8B57]" />
                 {isAr ? "كلمة المرور" : "Password"}
               </label>
               <Link
                 href="/forgot-password"
-                className="text-xs font-bold text-[#087FF5] hover:underline"
+                className="text-xs font-bold text-[#2E8B57] hover:underline"
               >
                 {isAr ? "نسيت كلمة المرور؟" : "Forgot password?"}
               </Link>
@@ -136,9 +136,9 @@ export default function LoginPage() {
             )}
           </Button>
 
-          <p className="text-center text-xs text-[#26364A]">
+          <p className="text-center text-xs text-[#1F3520]">
             {isAr ? "ليس لديك حساب عميل؟" : "Don't have an account?"}{" "}
-            <Link href="/register" className="font-bold text-[#087FF5] hover:underline">
+            <Link href="/register" className="font-bold text-[#2E8B57] hover:underline">
               {isAr ? "إنشاء حساب جديد" : "Create Account"}
             </Link>
           </p>
@@ -147,7 +147,7 @@ export default function LoginPage() {
         <div className="text-center">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#26364A] hover:text-[#087FF5]"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1F3520] hover:text-[#2E8B57]"
           >
             <BackArrow className="h-4 w-4" />
             {isAr ? "العودة إلى الموقع الرئيسي" : "Back to Home"}

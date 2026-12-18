@@ -74,7 +74,7 @@ interface StatsResponse {
   }[];
 }
 
-const PIE_COLORS = ["#087FF5", "#f59e0b", "#36B6FF", "#26364A", "#1d4ed8", "#111827", "#e11d48"];
+const PIE_COLORS = ["#2E8B57", "#f59e0b", "#7AD085", "#1F3520", "#1d4ed8", "#111827", "#e11d48"];
 
 export function DashboardOverview() {
   const { lang } = useLanguage();
@@ -128,7 +128,7 @@ export function DashboardOverview() {
           <h1 className="text-2xl font-extrabold text-[#111827]">
             {isAr ? "لوحة التحكم والإحصائيات" : "Dashboard Overview"}
           </h1>
-          <p className="text-sm text-[#26364A] mt-1">
+          <p className="text-sm text-[#1F3520] mt-1">
             {isAr
               ? "بيانات حية ومحدثة من قاعدة البيانات للحجوزات والممرضين والإيرادات"
               : "Real-time database metrics for bookings, nurses, customers, and verified revenue"}
@@ -148,8 +148,8 @@ export function DashboardOverview() {
               onClick={() => setRange(opt.id as typeof range)}
               className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
                 range === opt.id
-                  ? "bg-[#087FF5] text-white"
-                  : "text-[#26364A] hover:bg-[#EAF3FF]"
+                  ? "bg-[#2E8B57] text-white"
+                  : "text-[#1F3520] hover:bg-[#EEF9F0]"
               }`}
             >
               {opt.label}
@@ -162,37 +162,37 @@ export function DashboardOverview() {
       <div className="flex flex-wrap gap-3">
         <Link
           href="/admin/orders"
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[#087FF5] px-4 py-2 text-xs font-bold text-white hover:bg-[#0668CC]"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-[#2E8B57] px-4 py-2 text-xs font-bold text-white hover:bg-[#236E44]"
         >
           <Plus className="h-4 w-4" />
           {isAr ? "إدارة الحجوزات" : "Manage Bookings"}
         </Link>
         <Link
           href="/admin/payments"
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[#26364A] px-4 py-2 text-xs font-bold text-white hover:bg-[#111827]"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-[#1F3520] px-4 py-2 text-xs font-bold text-white hover:bg-[#111827]"
         >
-          <Wallet className="h-4 w-4 text-[#36B6FF]" />
+          <Wallet className="h-4 w-4 text-[#7AD085]" />
           {isAr ? "مراجعة مدفوعات Orange Cash" : "Verify Orange Cash"}
         </Link>
         <Link
           href="/admin/nurses"
-          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-[#26364A] hover:bg-[#EAF3FF]"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-[#1F3520] hover:bg-[#EEF9F0]"
         >
-          <UserCheck className="h-4 w-4 text-[#087FF5]" />
+          <UserCheck className="h-4 w-4 text-[#2E8B57]" />
           {isAr ? "إدارة الممرضين" : "Manage Nurses"}
         </Link>
         <Link
           href="/admin/calendar"
-          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-[#26364A] hover:bg-[#EAF3FF]"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-[#1F3520] hover:bg-[#EEF9F0]"
         >
-          <CalendarDays className="h-4 w-4 text-[#087FF5]" />
+          <CalendarDays className="h-4 w-4 text-[#2E8B57]" />
           {isAr ? "تقويم المواعيد" : "Booking Calendar"}
         </Link>
       </div>
 
       {loading && !data ? (
         <div className="flex h-64 items-center justify-center rounded-2xl border border-slate-200 bg-white">
-          <Loader2 className="h-8 w-8 animate-spin text-[#087FF5]" />
+          <Loader2 className="h-8 w-8 animate-spin text-[#2E8B57]" />
         </div>
       ) : error ? (
         <div className="rounded-2xl border border-rose-200 bg-rose-50 p-6 text-sm font-semibold text-rose-700">
@@ -209,12 +209,12 @@ export function DashboardOverview() {
                   <Card key={card.title}>
                     <CardContent className="p-5 flex items-center justify-between">
                       <div>
-                        <p className="text-xs font-semibold text-[#26364A]">{card.title}</p>
+                        <p className="text-xs font-semibold text-[#1F3520]">{card.title}</p>
                         <p className="mt-1.5 text-xl font-extrabold text-[#111827]">
                           {card.value}
                         </p>
                       </div>
-                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EAF3FF] text-[#087FF5]">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF9F0] text-[#2E8B57]">
                         <Icon className="h-6 w-6" />
                       </div>
                     </CardContent>
@@ -241,7 +241,7 @@ export function DashboardOverview() {
                       <Bar
                         dataKey="count"
                         name={isAr ? "الحجوزات" : "Bookings"}
-                        fill="#087FF5"
+                        fill="#2E8B57"
                         radius={[6, 6, 0, 0]}
                       />
                     </BarChart>
@@ -266,8 +266,8 @@ export function DashboardOverview() {
                         type="monotone"
                         dataKey="revenue"
                         name={isAr ? "الإيرادات" : "Revenue"}
-                        stroke="#087FF5"
-                        fill="#EAF3FF"
+                        stroke="#2E8B57"
+                        fill="#EEF9F0"
                         strokeWidth={2}
                       />
                     </AreaChart>
@@ -311,7 +311,7 @@ export function DashboardOverview() {
                         ORDER_STATUS_META[item.status as keyof typeof ORDER_STATUS_META];
                       return (
                         <div key={item.status} className="flex items-center justify-between">
-                          <span className="flex items-center gap-1.5 text-[#26364A]">
+                          <span className="flex items-center gap-1.5 text-[#1F3520]">
                             <span
                               className="h-2.5 w-2.5 rounded-full"
                               style={{ backgroundColor: PIE_COLORS[idx % PIE_COLORS.length] }}
@@ -336,7 +336,7 @@ export function DashboardOverview() {
                   </CardTitle>
                   <Link
                     href="/admin/orders"
-                    className="text-xs font-bold text-[#087FF5] hover:underline"
+                    className="text-xs font-bold text-[#2E8B57] hover:underline"
                   >
                     {isAr ? "عرض الكل" : "View All"}
                   </Link>
@@ -363,13 +363,13 @@ export function DashboardOverview() {
                             const meta = ORDER_STATUS_META[b.status];
                             return (
                               <tr key={b.id}>
-                                <td className="py-2.5 font-bold text-[#087FF5]" dir="ltr">
+                                <td className="py-2.5 font-bold text-[#2E8B57]" dir="ltr">
                                   {b.orderNumber}
                                 </td>
                                 <td className="py-2.5 font-semibold text-[#111827]">
                                   {b.patientName}
                                 </td>
-                                <td className="py-2.5 text-[#26364A]">
+                                <td className="py-2.5 text-[#1F3520]">
                                   {b.serviceNameSnapshot}
                                 </td>
                                 <td className="py-2.5 font-bold text-[#111827]">
@@ -397,7 +397,7 @@ export function DashboardOverview() {
                   </CardTitle>
                   <Link
                     href="/admin/calendar"
-                    className="text-xs font-bold text-[#087FF5] hover:underline"
+                    className="text-xs font-bold text-[#2E8B57] hover:underline"
                   >
                     {isAr ? "التقويم" : "Calendar"}
                   </Link>
@@ -411,13 +411,13 @@ export function DashboardOverview() {
                     data.upcomingCalendar.map((item) => (
                       <div
                         key={item.id}
-                        className="rounded-xl border border-slate-100 bg-[#EAF3FF]/50 p-3 space-y-1"
+                        className="rounded-xl border border-slate-100 bg-[#EEF9F0]/50 p-3 space-y-1"
                       >
                         <div className="flex items-center justify-between text-xs">
-                          <span className="font-bold text-[#087FF5]" dir="ltr">
+                          <span className="font-bold text-[#2E8B57]" dir="ltr">
                             {item.orderNumber}
                           </span>
-                          <span className="text-[#26364A]">
+                          <span className="text-[#1F3520]">
                             {formatDateAr(item.scheduledAt)}
                           </span>
                         </div>

@@ -39,7 +39,7 @@ export default async function NursesPage() {
             <h1 className="text-3xl font-extrabold text-[#111827] sm:text-4xl">
               {t.sections.nursesTitle}
             </h1>
-            <p className="mt-3 text-base text-[#26364A] max-w-2xl">
+            <p className="mt-3 text-base text-[#1F3520] max-w-2xl">
               {t.sections.nursesSubtitle}
             </p>
           </div>
@@ -55,7 +55,7 @@ export default async function NursesPage() {
                   key={nurse.id}
                   className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs flex flex-col"
                 >
-                  <div className="h-60 w-full bg-[#EAF3FF] overflow-hidden relative">
+                  <div className="h-60 w-full bg-[#EEF9F0] overflow-hidden relative">
                     {nurse.photoUrl ? (
                       <img
                         src={nurse.photoUrl}
@@ -63,14 +63,14 @@ export default async function NursesPage() {
                         className="h-full w-full object-cover"
                       />
                     ) : (
-                      <div className="flex h-full items-center justify-center text-[#087FF5]">
+                      <div className="flex h-full items-center justify-center text-[#2E8B57]">
                         <UserCheck className="h-14 w-14" />
                       </div>
                     )}
                     <span
                       className={`absolute top-3 right-3 rounded-full px-3 py-1 text-xs font-bold ${
                         nurse.isAvailable
-                          ? "bg-[#087FF5] text-white"
+                          ? "bg-[#2E8B57] text-white"
                           : "bg-slate-800 text-white"
                       }`}
                     >
@@ -88,15 +88,15 @@ export default async function NursesPage() {
                     <h2 className="text-xl font-extrabold text-[#111827]">
                       {isAr ? nurse.name : nurse.nameEn || nurse.name}
                     </h2>
-                    <p className="text-xs font-bold text-[#087FF5] mt-1">
+                    <p className="text-xs font-bold text-[#2E8B57] mt-1">
                       {isAr ? nurse.specialty : nurse.specialtyEn || nurse.specialty}
                     </p>
-                    <p className="mt-3 text-sm text-[#26364A] line-clamp-3 flex-1">
+                    <p className="mt-3 text-sm text-[#1F3520] line-clamp-3 flex-1">
                       {isAr ? nurse.description : nurse.descriptionEn || nurse.description}
                     </p>
 
-                    <div className="mt-4 flex items-center gap-2 text-xs font-semibold text-[#26364A]">
-                      <Clock className="h-4 w-4 text-[#087FF5]" />
+                    <div className="mt-4 flex items-center gap-2 text-xs font-semibold text-[#1F3520]">
+                      <Clock className="h-4 w-4 text-[#2E8B57]" />
                       <span>{nurse.workingHours}</span>
                     </div>
 
@@ -105,7 +105,7 @@ export default async function NursesPage() {
                         {nurse.nurseServices.slice(0, 3).map((ns) => (
                           <span
                             key={ns.serviceId}
-                            className="inline-flex items-center gap-1 rounded-lg bg-[#EAF3FF] px-2 py-1 text-[11px] font-semibold text-[#087FF5]"
+                            className="inline-flex items-center gap-1 rounded-lg bg-[#EEF9F0] px-2 py-1 text-[11px] font-semibold text-[#2E8B57]"
                           >
                             <CheckCircle2 className="h-3 w-3" />
                             {isAr ? ns.service.name : ns.service.nameEn || ns.service.name}
@@ -117,13 +117,13 @@ export default async function NursesPage() {
                     <div className="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2">
                       <Link
                         href={`/nurses/${nurse.id}`}
-                        className="flex-1 rounded-xl border border-slate-200 py-2.5 text-center text-xs font-bold text-[#26364A] hover:bg-[#EAF3FF] hover:text-[#087FF5]"
+                        className="flex-1 rounded-xl border border-slate-200 py-2.5 text-center text-xs font-bold text-[#1F3520] hover:bg-[#EEF9F0] hover:text-[#2E8B57]"
                       >
                         {t.actions.details}
                       </Link>
                       <Link
                         href={`/order?nurseId=${nurse.id}`}
-                        className="flex-1 rounded-xl bg-[#087FF5] py-2.5 text-center text-xs font-bold text-white hover:bg-[#0668CC]"
+                        className="flex-1 rounded-xl bg-[#2E8B57] py-2.5 text-center text-xs font-bold text-white hover:bg-[#236E44]"
                       >
                         {t.actions.bookNow}
                       </Link>

@@ -62,7 +62,7 @@ export default async function OrderPage({
             <h1 className="text-3xl font-extrabold text-[#111827]">
               {isAr ? "حجز زيارة تمريضية منزلية" : "Book a Home Nursing Visit"}
             </h1>
-            <p className="mt-2 text-sm text-[#26364A] max-w-2xl">
+            <p className="mt-2 text-sm text-[#1F3520] max-w-2xl">
               {isAr
                 ? "اختر الخدمة والموعد المناسب، وسيتولى فريقنا الطبي في الإسكندرية مراجعة الحجز وتأكيده."
                 : "Select your service and preferred time slot. Our Alexandria care team will review and confirm your booking."}

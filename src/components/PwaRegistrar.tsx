@@ -47,7 +47,7 @@ export function PwaInstallButton() {
     <button
       type="button"
       onClick={handleInstall}
-      className="inline-flex items-center gap-1.5 rounded-xl border border-[#087FF5]/30 bg-[#EAF3FF] px-3 py-1.5 text-xs font-bold text-[#087FF5] hover:bg-[#087FF5] hover:text-white transition-colors cursor-pointer"
+      className="inline-flex items-center gap-1.5 rounded-xl border border-[#2E8B57]/30 bg-[#EEF9F0] px-3 py-1.5 text-xs font-bold text-[#2E8B57] hover:bg-[#2E8B57] hover:text-white transition-colors cursor-pointer"
     >
       <Download className="h-3.5 w-3.5" />
       {t.actions.installApp}

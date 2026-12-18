@@ -193,18 +193,18 @@ export function AdminShell({
   };
 
   return (
-    <div className="min-h-screen flex bg-[#EAF3FF]/40">
+    <div className="min-h-screen flex bg-[#EEF9F0]/40">
       {/* Dark Navy Sidebar */}
       <aside
         className={cn(
-          "hidden lg:flex flex-col bg-[#26364A] text-slate-200 transition-all duration-200 shrink-0",
+          "hidden lg:flex flex-col bg-[#1F3520] text-slate-200 transition-all duration-200 shrink-0",
           collapsed ? "w-20" : "w-68"
         )}
       >
         <div className="flex h-16 items-center justify-between border-b border-slate-700/60 px-4">
           <Link href="/admin" className="overflow-hidden">
             {collapsed ? (
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#087FF5] text-white font-black text-sm">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#2E8B57] text-white font-black text-sm">
                 NN
               </div>
             ) : (
@@ -235,7 +235,7 @@ export function AdminShell({
                 className={cn(
                   "flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-xs font-semibold transition-colors",
                   active
-                    ? "bg-[#087FF5] text-white shadow-[0_4px_14px_rgba(8,127,245,0.35)]"
+                    ? "bg-[#2E8B57] text-white shadow-[0_4px_14px_rgba(46,139,87,0.35)]"
                     : "text-slate-300 hover:bg-white/10 hover:text-white"
                 )}
               >
@@ -244,7 +244,7 @@ export function AdminShell({
                   {!collapsed && <span className="truncate">{getLabel(item.labelKey)}</span>}
                 </div>
                 {!collapsed && item.badge !== undefined && item.badge > 0 && (
-                  <span className="rounded-full bg-[#36B6FF] px-2 py-0.5 text-[10px] font-black text-[#111827]">
+                  <span className="rounded-full bg-[#7AD085] px-2 py-0.5 text-[10px] font-black text-[#111827]">
                     {item.badge}
                   </span>
                 )}
@@ -283,7 +283,7 @@ export function AdminShell({
             className="fixed inset-0 bg-slate-900/60"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="relative z-10 flex w-72 flex-col bg-[#26364A] text-white h-full shadow-xl">
+          <aside className="relative z-10 flex w-72 flex-col bg-[#1F3520] text-white h-full shadow-xl">
             <div className="flex h-16 items-center justify-between border-b border-slate-700/60 px-4">
               <BrandLogo dark size="sm" />
               <button
@@ -305,7 +305,7 @@ export function AdminShell({
                     onClick={() => setMobileOpen(false)}
                     className={cn(
                       "flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-xs font-semibold",
-                      active ? "bg-[#087FF5] text-white" : "text-slate-300 hover:bg-white/10"
+                      active ? "bg-[#2E8B57] text-white" : "text-slate-300 hover:bg-white/10"
                     )}
                   >
                     <div className="flex items-center gap-3">
@@ -313,7 +313,7 @@ export function AdminShell({
                       <span>{getLabel(item.labelKey)}</span>
                     </div>
                     {item.badge !== undefined && item.badge > 0 && (
-                      <span className="rounded-full bg-[#36B6FF] px-2 py-0.5 text-[10px] font-black text-[#111827]">
+                      <span className="rounded-full bg-[#7AD085] px-2 py-0.5 text-[10px] font-black text-[#111827]">
                         {item.badge}
                       </span>
                     )}
@@ -342,7 +342,7 @@ export function AdminShell({
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="lg:hidden rounded-xl p-2 text-[#26364A] hover:bg-slate-100"
+              className="lg:hidden rounded-xl p-2 text-[#1F3520] hover:bg-slate-100"
             >
               <Menu className="h-5 w-5" />
             </button>
@@ -355,16 +355,16 @@ export function AdminShell({
             <LanguageSwitcher />
             <Link
               href="/admin/notifications"
-              className="relative rounded-xl border border-slate-200 p-2 text-[#26364A] hover:bg-[#EAF3FF] hover:text-[#087FF5]"
+              className="relative rounded-xl border border-slate-200 p-2 text-[#1F3520] hover:bg-[#EEF9F0] hover:text-[#2E8B57]"
             >
               <Bell className="h-4 w-4" />
               {unreadCount > 0 && (
-                <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#087FF5] text-[10px] font-bold text-white">
+                <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#2E8B57] text-[10px] font-bold text-white">
                   {unreadCount}
                 </span>
               )}
             </Link>
-            <span className="rounded-full bg-[#EAF3FF] border border-[#087FF5]/25 px-3 py-1 text-xs font-bold text-[#087FF5]">
+            <span className="rounded-full bg-[#EEF9F0] border border-[#2E8B57]/25 px-3 py-1 text-xs font-bold text-[#2E8B57]">
               {isAr ? user.roleLabelAr : user.roleLabelEn || user.roleLabelAr}
             </span>
           </div>

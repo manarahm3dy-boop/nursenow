@@ -74,8 +74,8 @@ export function ServicesCatalog({ services }: { services: PublicServiceItem[] })
               onClick={() => setFilter(tab.id as typeof filter)}
               className={`rounded-xl px-4 py-2 text-xs font-bold transition-colors cursor-pointer ${
                 filter === tab.id
-                  ? "bg-[#087FF5] text-white"
-                  : "bg-[#EAF3FF] text-[#26364A] hover:bg-[#087FF5]/15"
+                  ? "bg-[#2E8B57] text-white"
+                  : "bg-[#EEF9F0] text-[#1F3520] hover:bg-[#2E8B57]/15"
               }`}
             >
               {tab.label}
@@ -101,17 +101,17 @@ export function ServicesCatalog({ services }: { services: PublicServiceItem[] })
             return (
               <div
                 key={service.id}
-                className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-xs hover:border-[#087FF5]/50 hover:shadow-[0_10px_30px_rgba(8,127,245,0.08)] transition-all"
+                className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-xs hover:border-[#2E8B57]/50 hover:shadow-[0_10px_30px_rgba(46,139,87,0.08)] transition-all"
               >
                 <div className="flex items-center justify-between mb-4">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EAF3FF] text-[#087FF5]">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF9F0] text-[#2E8B57]">
                     <MedicalIcon name={service.iconName} className="h-6 w-6" />
                   </div>
                   <div className="text-left">
                     <span className="block text-[11px] text-slate-500">
                       {isAr ? "السعر" : "Price"}
                     </span>
-                    <span className="text-lg font-extrabold text-[#087FF5]">
+                    <span className="text-lg font-extrabold text-[#2E8B57]">
                       {formatCurrency(service.price)}
                     </span>
                   </div>
@@ -120,13 +120,13 @@ export function ServicesCatalog({ services }: { services: PublicServiceItem[] })
                 <h2 className="text-lg font-extrabold text-[#111827]">{name}</h2>
 
                 {service.duration && (
-                  <div className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[#087FF5] bg-[#EAF3FF] px-2.5 py-1 rounded-lg w-fit">
+                  <div className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[#2E8B57] bg-[#EEF9F0] px-2.5 py-1 rounded-lg w-fit">
                     <Clock className="h-3.5 w-3.5" />
                     <span>{service.duration}</span>
                   </div>
                 )}
 
-                <p className="mt-3 text-sm leading-relaxed text-[#26364A] line-clamp-3">
+                <p className="mt-3 text-sm leading-relaxed text-[#1F3520] line-clamp-3">
                   {desc}
                 </p>
 
@@ -135,9 +135,9 @@ export function ServicesCatalog({ services }: { services: PublicServiceItem[] })
                     {service.details.slice(0, 3).map((detail, idx) => (
                       <li
                         key={idx}
-                        className="flex items-start gap-2 text-xs text-[#26364A]"
+                        className="flex items-start gap-2 text-xs text-[#1F3520]"
                       >
-                        <CheckCircle2 className="h-4 w-4 text-[#087FF5] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="h-4 w-4 text-[#2E8B57] shrink-0 mt-0.5" />
                         <span>{detail}</span>
                       </li>
                     ))}
@@ -147,13 +147,13 @@ export function ServicesCatalog({ services }: { services: PublicServiceItem[] })
                 <div className="mt-auto pt-5 flex items-center gap-2 border-t border-slate-100 mt-5">
                   <Link
                     href={`/services/${service.id}`}
-                    className="flex-1 rounded-xl border border-slate-200 bg-white py-2.5 text-center text-xs font-bold text-[#26364A] hover:bg-[#EAF3FF] hover:text-[#087FF5] transition-colors"
+                    className="flex-1 rounded-xl border border-slate-200 bg-white py-2.5 text-center text-xs font-bold text-[#1F3520] hover:bg-[#EEF9F0] hover:text-[#2E8B57] transition-colors"
                   >
                     {t.actions.details}
                   </Link>
                   <Link
                     href={`/order?serviceId=${service.id}`}
-                    className="flex-1 inline-flex items-center justify-center gap-1 rounded-xl bg-[#087FF5] py-2.5 text-xs font-bold text-white hover:bg-[#0668CC] transition-colors"
+                    className="flex-1 inline-flex items-center justify-center gap-1 rounded-xl bg-[#2E8B57] py-2.5 text-xs font-bold text-white hover:bg-[#236E44] transition-colors"
                   >
                     {t.actions.bookNow}
                     <ArrowIcon className="h-3.5 w-3.5" />

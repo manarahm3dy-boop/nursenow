@@ -64,10 +64,10 @@ export function NotificationsManager() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-extrabold text-[#111827] flex items-center gap-2">
-            <Bell className="h-6 w-6 text-[#087FF5]" />
+            <Bell className="h-6 w-6 text-[#2E8B57]" />
             {isAr ? "الإشعارات" : "Notifications"} ({unreadCount})
           </h1>
-          <p className="text-sm text-[#26364A] mt-1">
+          <p className="text-sm text-[#1F3520] mt-1">
             {isAr
               ? "تنبيهات الحجوزات الجديدة، إيصالات Orange Cash، وتحديثات الممرضين"
               : "Real-time alerts for new bookings, receipts, status updates, and assignments"}
@@ -84,7 +84,7 @@ export function NotificationsManager() {
 
       {loading ? (
         <div className="flex h-56 items-center justify-center rounded-2xl border border-slate-200 bg-white">
-          <Loader2 className="h-7 w-7 animate-spin text-[#087FF5]" />
+          <Loader2 className="h-7 w-7 animate-spin text-[#2E8B57]" />
         </div>
       ) : items.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center text-slate-500">
@@ -98,14 +98,14 @@ export function NotificationsManager() {
               className={`rounded-2xl border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
                 n.isRead
                   ? "border-slate-200 bg-white"
-                  : "border-[#087FF5]/40 bg-[#EAF3FF]/60"
+                  : "border-[#2E8B57]/40 bg-[#EEF9F0]/60"
               }`}
             >
               <div className="space-y-1">
                 <p className="text-sm font-extrabold text-[#111827]">
                   {isAr ? n.titleAr : n.titleEn}
                 </p>
-                <p className="text-xs text-[#26364A]">
+                <p className="text-xs text-[#1F3520]">
                   {isAr ? n.messageAr : n.messageEn}
                 </p>
                 <p className="text-[11px] text-slate-400">{formatDateAr(n.createdAt)}</p>
@@ -114,7 +114,7 @@ export function NotificationsManager() {
                 {n.link && (
                   <Link
                     href={n.link}
-                    className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-[#087FF5] hover:bg-[#EAF3FF]"
+                    className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-[#2E8B57] hover:bg-[#EEF9F0]"
                   >
                     <ExternalLink className="h-3.5 w-3.5" />
                     {isAr ? "فتح" : "Open"}

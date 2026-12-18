@@ -93,7 +93,7 @@ export function PaymentsManager({ canVerify }: { canVerify: boolean }) {
           <h1 className="text-2xl font-extrabold text-[#111827]">
             {isAr ? "مدفوعات Orange Cash" : "Orange Cash Payments"}
           </h1>
-          <p className="text-sm text-[#26364A] mt-1">
+          <p className="text-sm text-[#1F3520] mt-1">
             {isAr
               ? "مراجعة إيصالات التحويل يدويًا قبل اعتمادها ضمن الإيرادات"
               : "Manually verify Orange Cash transfer receipts before counting as revenue"}
@@ -115,7 +115,7 @@ export function PaymentsManager({ canVerify }: { canVerify: boolean }) {
       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
         {loading ? (
           <div className="flex h-56 items-center justify-center">
-            <Loader2 className="h-7 w-7 animate-spin text-[#087FF5]" />
+            <Loader2 className="h-7 w-7 animate-spin text-[#2E8B57]" />
           </div>
         ) : payments.length === 0 ? (
           <div className="p-12 text-center text-slate-500">
@@ -127,7 +127,7 @@ export function PaymentsManager({ canVerify }: { canVerify: boolean }) {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-right text-sm">
-              <thead className="border-b border-slate-200 bg-[#EAF3FF]/60 text-xs font-bold text-[#26364A]">
+              <thead className="border-b border-slate-200 bg-[#EEF9F0]/60 text-xs font-bold text-[#1F3520]">
                 <tr>
                   <th className="px-4 py-3.5">{isAr ? "رقم الحجز" : "Booking #"}</th>
                   <th className="px-4 py-3.5">{isAr ? "العميل" : "Customer"}</th>
@@ -143,7 +143,7 @@ export function PaymentsManager({ canVerify }: { canVerify: boolean }) {
                   const meta = PAYMENT_STATUS_META[p.status];
                   return (
                     <tr key={p.id} className="hover:bg-slate-50/70">
-                      <td className="px-4 py-3.5 font-bold text-[#087FF5]" dir="ltr">
+                      <td className="px-4 py-3.5 font-bold text-[#2E8B57]" dir="ltr">
                         {p.order.orderNumber}
                       </td>
                       <td className="px-4 py-3.5">
@@ -155,7 +155,7 @@ export function PaymentsManager({ canVerify }: { canVerify: boolean }) {
                       <td className="px-4 py-3.5 font-extrabold text-[#111827]">
                         {formatCurrency(p.amount)}
                       </td>
-                      <td className="px-4 py-3.5 font-mono text-xs text-[#26364A]">
+                      <td className="px-4 py-3.5 font-mono text-xs text-[#1F3520]">
                         {p.transactionReference}
                       </td>
                       <td className="px-4 py-3.5">
@@ -200,10 +200,10 @@ export function PaymentsManager({ canVerify }: { canVerify: boolean }) {
       >
         {selected && (
           <div className="space-y-5">
-            <div className="grid grid-cols-2 gap-4 rounded-2xl bg-[#EAF3FF]/60 p-4 border border-[#087FF5]/20 text-xs">
+            <div className="grid grid-cols-2 gap-4 rounded-2xl bg-[#EEF9F0]/60 p-4 border border-[#2E8B57]/20 text-xs">
               <div>
                 <p className="text-slate-500">{isAr ? "المبلغ" : "Amount"}</p>
-                <p className="text-base font-extrabold text-[#087FF5]">
+                <p className="text-base font-extrabold text-[#2E8B57]">
                   {formatCurrency(selected.amount)}
                 </p>
               </div>
@@ -215,7 +215,7 @@ export function PaymentsManager({ canVerify }: { canVerify: boolean }) {
               </div>
               <div>
                 <p className="text-slate-500">{isAr ? "محفظة الاستلام" : "Wallet"}</p>
-                <p className="font-bold text-[#26364A]" dir="ltr">
+                <p className="font-bold text-[#1F3520]" dir="ltr">
                   {selected.walletNumberSnapshot}
                 </p>
               </div>
@@ -240,7 +240,7 @@ export function PaymentsManager({ canVerify }: { canVerify: boolean }) {
             {canVerify && (
               <div className="space-y-3 border-t border-slate-100 pt-4">
                 <div>
-                  <label className="text-xs font-bold text-[#26364A]">
+                  <label className="text-xs font-bold text-[#1F3520]">
                     {isAr ? "ملاحظة الإدارة (اختياري)" : "Admin Note (Optional)"}
                   </label>
                   <Textarea

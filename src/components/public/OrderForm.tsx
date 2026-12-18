@@ -245,32 +245,32 @@ export function OrderForm({
     );
 
     return (
-      <div className="rounded-3xl border border-[#087FF5]/25 bg-white p-6 sm:p-10 shadow-sm max-w-2xl mx-auto space-y-6">
+      <div className="rounded-3xl border border-[#2E8B57]/25 bg-white p-6 sm:p-10 shadow-sm max-w-2xl mx-auto space-y-6">
         <div className="text-center">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#EAF3FF] text-[#087FF5]">
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#EEF9F0] text-[#2E8B57]">
             <CheckCircle2 className="h-9 w-9" />
           </div>
           <h2 className="text-2xl font-extrabold text-[#111827]">
             {isAr ? "تم تسجيل طلب الحجز بنجاح" : "Booking Request Received"}
           </h2>
-          <p className="mt-2 text-sm text-[#26364A]">
+          <p className="mt-2 text-sm text-[#1F3520]">
             {isAr
               ? "حالة الحجز الحالية: قيد المراجعة — سيتم التأكيد بعد مراجعة الفريق الطبي."
               : "Current Status: Pending Review — Our team will confirm your appointment shortly."}
           </p>
         </div>
 
-        <div className="rounded-2xl bg-[#EAF3FF]/60 border border-[#087FF5]/20 p-5 space-y-3">
+        <div className="rounded-2xl bg-[#EEF9F0]/60 border border-[#2E8B57]/20 p-5 space-y-3">
           <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-            <span className="text-xs font-semibold text-[#26364A]">
+            <span className="text-xs font-semibold text-[#1F3520]">
               {isAr ? "رقم الحجز الفريد" : "Booking ID"}
             </span>
-            <span className="text-lg font-black text-[#087FF5]" dir="ltr">
+            <span className="text-lg font-black text-[#2E8B57]" dir="ltr">
               {createdOrder.orderNumber}
             </span>
           </div>
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-[#26364A]">
+            <span className="text-xs font-semibold text-[#1F3520]">
               {isAr ? "الخدمة" : "Service"}
             </span>
             <span className="text-sm font-bold text-[#111827]">
@@ -278,10 +278,10 @@ export function OrderForm({
             </span>
           </div>
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-[#26364A]">
+            <span className="text-xs font-semibold text-[#1F3520]">
               {isAr ? "المبلغ المطلوب" : "Total Amount"}
             </span>
-            <span className="text-base font-extrabold text-[#087FF5]">
+            <span className="text-base font-extrabold text-[#2E8B57]">
               {formatCurrency(createdOrder.price)}
             </span>
           </div>
@@ -291,7 +291,7 @@ export function OrderForm({
         {createdOrder.paymentMethod === "ORANGE_CASH" && (
           <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 space-y-4">
             <div className="flex items-center gap-2 text-[#111827] font-extrabold text-sm">
-              <Wallet className="h-5 w-5 text-[#087FF5]" />
+              <Wallet className="h-5 w-5 text-[#2E8B57]" />
               <span>
                 {isAr
                   ? "الدفع عبر Orange Cash (مراجعة يدوية)"
@@ -304,7 +304,7 @@ export function OrderForm({
                 <p className="text-xs text-slate-500">
                   {isAr ? "رقم محفظة Orange Cash" : "Orange Cash Wallet Number"}
                 </p>
-                <p className="text-xl font-black text-[#087FF5]" dir="ltr">
+                <p className="text-xl font-black text-[#2E8B57]" dir="ltr">
                   {createdOrder.walletNumber}
                 </p>
               </div>
@@ -319,7 +319,7 @@ export function OrderForm({
             </div>
 
             {receiptSubmitted ? (
-              <div className="rounded-xl border border-[#087FF5]/30 bg-[#EAF3FF] p-4 text-sm font-bold text-[#087FF5]">
+              <div className="rounded-xl border border-[#2E8B57]/30 bg-[#EEF9F0] p-4 text-sm font-bold text-[#2E8B57]">
                 {isAr
                   ? "تم استلام إيصال التحويل بنجاح وحالته الآن (قيد المراجعة) من الإدارة."
                   : "Transfer receipt submitted! Payment status is now Under Review."}
@@ -327,7 +327,7 @@ export function OrderForm({
             ) : (
               <form onSubmit={handleReceiptSubmit} className="space-y-3">
                 <div>
-                  <label className="text-xs font-bold text-[#26364A]">
+                  <label className="text-xs font-bold text-[#1F3520]">
                     {isAr ? "رقم مرجع التحويل *" : "Transaction Reference *"}
                   </label>
                   <Input
@@ -338,10 +338,10 @@ export function OrderForm({
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-[#26364A]">
+                  <label className="text-xs font-bold text-[#1F3520]">
                     {isAr ? "صورة إيصال التحويل *" : "Transfer Receipt Image *"}
                   </label>
-                  <label className="mt-1 flex items-center justify-center gap-2 rounded-xl border border-dashed border-[#087FF5]/50 bg-white p-4 text-xs font-bold text-[#087FF5] cursor-pointer hover:bg-[#EAF3FF]/40">
+                  <label className="mt-1 flex items-center justify-center gap-2 rounded-xl border border-dashed border-[#2E8B57]/50 bg-white p-4 text-xs font-bold text-[#2E8B57] cursor-pointer hover:bg-[#EEF9F0]/40">
                     <Upload className="h-4 w-4" />
                     <span>
                       {receiptFile
@@ -377,14 +377,14 @@ export function OrderForm({
             href={`https://wa.me/${waIntl}?text=${waMsg}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#26364A] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#111827]"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#1F3520] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#111827]"
           >
-            <MessageCircle className="h-4 w-4 text-[#36B6FF]" />
+            <MessageCircle className="h-4 w-4 text-[#7AD085]" />
             {isAr ? "تأكيد عبر واتساب" : "Send via WhatsApp"}
           </a>
           <Link
             href="/profile"
-            className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-[#26364A] hover:bg-[#EAF3FF]"
+            className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-[#1F3520] hover:bg-[#EEF9F0]"
           >
             {isAr ? "متابعة حجوزاتي" : "Track My Bookings"}
           </Link>
@@ -402,7 +402,7 @@ export function OrderForm({
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div className="space-y-1.5 sm:col-span-2">
             <label className="text-sm font-bold text-[#111827] flex items-center gap-1.5">
-              <User className="h-4 w-4 text-[#087FF5]" />
+              <User className="h-4 w-4 text-[#2E8B57]" />
               {isAr ? "اسم العميل / المريض *" : "Customer / Patient Name *"}
             </label>
             <Input
@@ -415,7 +415,7 @@ export function OrderForm({
 
           <div className="space-y-1.5">
             <label className="text-sm font-bold text-[#111827] flex items-center gap-1.5">
-              <Phone className="h-4 w-4 text-[#087FF5]" />
+              <Phone className="h-4 w-4 text-[#2E8B57]" />
               {isAr ? "رقم الهاتف / واتساب *" : "Phone / WhatsApp Number *"}
             </label>
             <Input
@@ -446,7 +446,7 @@ export function OrderForm({
 
           <div className="space-y-1.5 sm:col-span-2">
             <label className="text-sm font-bold text-[#111827] flex items-center gap-1.5">
-              <Stethoscope className="h-4 w-4 text-[#087FF5]" />
+              <Stethoscope className="h-4 w-4 text-[#2E8B57]" />
               {isAr ? "الخدمة المطلوبة *" : "Required Service *"}
             </label>
             <Select
@@ -465,7 +465,7 @@ export function OrderForm({
           {nurses.length > 0 && (
             <div className="space-y-1.5 sm:col-span-2">
               <label className="text-sm font-bold text-[#111827] flex items-center gap-1.5">
-                <UserCheck className="h-4 w-4 text-[#087FF5]" />
+                <UserCheck className="h-4 w-4 text-[#2E8B57]" />
                 {isAr ? "اختيار الممرض (اختياري)" : "Select Nurse (Optional)"}
               </label>
               <Select value={nurseId} onChange={(e) => setNurseId(e.target.value)}>
@@ -484,7 +484,7 @@ export function OrderForm({
 
           <div className="space-y-1.5">
             <label className="text-sm font-bold text-[#111827] flex items-center gap-1.5">
-              <Calendar className="h-4 w-4 text-[#087FF5]" />
+              <Calendar className="h-4 w-4 text-[#2E8B57]" />
               {isAr ? "تاريخ الزيارة *" : "Preferred Date *"}
             </label>
             <Input
@@ -498,7 +498,7 @@ export function OrderForm({
 
           <div className="space-y-1.5">
             <label className="text-sm font-bold text-[#111827] flex items-center gap-1.5">
-              <Clock className="h-4 w-4 text-[#087FF5]" />
+              <Clock className="h-4 w-4 text-[#2E8B57]" />
               {isAr ? "الموعد المتاح *" : "Available Time Slot *"}
             </label>
             <Select value={timeSlot} onChange={(e) => setTimeSlot(e.target.value)}>
@@ -516,7 +516,7 @@ export function OrderForm({
 
           <div className="space-y-1.5 sm:col-span-2">
             <label className="text-sm font-bold text-[#111827] flex items-center gap-1.5">
-              <MapPin className="h-4 w-4 text-[#087FF5]" />
+              <MapPin className="h-4 w-4 text-[#2E8B57]" />
               {isAr ? "المنطقة والعنوان بالتفصيل (الإسكندرية) *" : "Area & Detailed Address (Alexandria) *"}
             </label>
             <Textarea
@@ -533,7 +533,7 @@ export function OrderForm({
 
           <div className="space-y-1.5 sm:col-span-2">
             <label className="text-sm font-bold text-[#111827] flex items-center gap-1.5">
-              <Wallet className="h-4 w-4 text-[#087FF5]" />
+              <Wallet className="h-4 w-4 text-[#2E8B57]" />
               {isAr ? "طريقة الدفع" : "Payment Method"}
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -542,8 +542,8 @@ export function OrderForm({
                 onClick={() => setPaymentMethod("ORANGE_CASH")}
                 className={`rounded-xl border p-3.5 text-right transition-all cursor-pointer ${
                   paymentMethod === "ORANGE_CASH"
-                    ? "border-[#087FF5] bg-[#EAF3FF] text-[#087FF5]"
-                    : "border-slate-200 bg-white text-[#26364A]"
+                    ? "border-[#2E8B57] bg-[#EEF9F0] text-[#2E8B57]"
+                    : "border-slate-200 bg-white text-[#1F3520]"
                 }`}
               >
                 <p className="font-bold text-sm">Orange Cash</p>
@@ -556,8 +556,8 @@ export function OrderForm({
                 onClick={() => setPaymentMethod("CASH_ON_VISIT")}
                 className={`rounded-xl border p-3.5 text-right transition-all cursor-pointer ${
                   paymentMethod === "CASH_ON_VISIT"
-                    ? "border-[#087FF5] bg-[#EAF3FF] text-[#087FF5]"
-                    : "border-slate-200 bg-white text-[#26364A]"
+                    ? "border-[#2E8B57] bg-[#EEF9F0] text-[#2E8B57]"
+                    : "border-slate-200 bg-white text-[#1F3520]"
                 }`}
               >
                 <p className="font-bold text-sm">
@@ -612,7 +612,7 @@ export function OrderForm({
 
       {/* Summary Sidebar */}
       <div className="space-y-6">
-        <div className="rounded-3xl border border-[#087FF5]/20 bg-white p-6 shadow-xs space-y-4 sticky top-28">
+        <div className="rounded-3xl border border-[#2E8B57]/20 bg-white p-6 shadow-xs space-y-4 sticky top-28">
           <h3 className="text-lg font-extrabold text-[#111827] border-b border-slate-100 pb-3">
             {isAr ? "ملخص الحجز" : "Booking Summary"}
           </h3>
@@ -623,9 +623,9 @@ export function OrderForm({
                   {isAr ? selectedService.name : selectedService.nameEn || selectedService.name}
                 </p>
                 {selectedService.duration && (
-                  <p className="text-xs text-[#087FF5] mt-1">{selectedService.duration}</p>
+                  <p className="text-xs text-[#2E8B57] mt-1">{selectedService.duration}</p>
                 )}
-                <p className="text-xs text-[#26364A] mt-2 leading-relaxed">
+                <p className="text-xs text-[#1F3520] mt-2 leading-relaxed">
                   {isAr
                     ? selectedService.shortDescription || selectedService.description
                     : selectedService.shortDescriptionEn ||
@@ -633,11 +633,11 @@ export function OrderForm({
                       selectedService.description}
                 </p>
               </div>
-              <div className="rounded-2xl bg-[#EAF3FF] border border-[#087FF5]/20 p-4 flex items-center justify-between">
-                <span className="text-sm font-bold text-[#26364A]">
+              <div className="rounded-2xl bg-[#EEF9F0] border border-[#2E8B57]/20 p-4 flex items-center justify-between">
+                <span className="text-sm font-bold text-[#1F3520]">
                   {isAr ? "التكلفة" : "Price"}
                 </span>
-                <span className="text-2xl font-black text-[#087FF5]">
+                <span className="text-2xl font-black text-[#2E8B57]">
                   {formatCurrency(selectedService.price)}
                 </span>
               </div>

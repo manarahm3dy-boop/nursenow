@@ -3,10 +3,10 @@
 :root {
   --background: #ffffff;
   --foreground: #111827;
-  --electric-blue: #087ff5;
-  --dark-navy: #26364a;
-  --ice-blue: #eaf3ff;
-  --blue-glow: #36b6ff;
+  --electric-blue: #2E8B57;
+  --dark-navy: #1F3520;
+  --ice-blue: #EEF9F0;
+  --blue-glow: #7AD085;
 }
 
 body {

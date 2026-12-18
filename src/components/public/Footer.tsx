@@ -13,7 +13,7 @@ export function Footer({ whatsappNumber = "01224274670" }: { whatsappNumber?: st
     : whatsappNumber;
 
   return (
-    <footer className="border-t border-slate-800 bg-[#26364A] text-slate-300">
+    <footer className="border-t border-slate-800 bg-[#1F3520] text-slate-300">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
           <div className="space-y-4">
@@ -31,27 +31,27 @@ export function Footer({ whatsappNumber = "01224274670" }: { whatsappNumber?: st
             </h3>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <Link href="/" className="hover:text-[#36B6FF] transition-colors">
+                <Link href="/" className="hover:text-[#7AD085] transition-colors">
                   {t.nav.home}
                 </Link>
               </li>
               <li>
-                <Link href="/services" className="hover:text-[#36B6FF] transition-colors">
+                <Link href="/services" className="hover:text-[#7AD085] transition-colors">
                   {t.nav.services}
                 </Link>
               </li>
               <li>
-                <Link href="/nurses" className="hover:text-[#36B6FF] transition-colors">
+                <Link href="/nurses" className="hover:text-[#7AD085] transition-colors">
                   {t.nav.nurses}
                 </Link>
               </li>
               <li>
-                <Link href="/order" className="hover:text-[#36B6FF] transition-colors">
+                <Link href="/order" className="hover:text-[#7AD085] transition-colors">
                   {t.nav.book}
                 </Link>
               </li>
               <li>
-                <Link href="/login" className="hover:text-[#36B6FF] transition-colors">
+                <Link href="/login" className="hover:text-[#7AD085] transition-colors">
                   {t.nav.login}
                 </Link>
               </li>
@@ -64,26 +64,26 @@ export function Footer({ whatsappNumber = "01224274670" }: { whatsappNumber?: st
             </h3>
             <ul className="space-y-3 text-sm text-slate-300">
               <li className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 text-[#36B6FF] shrink-0" />
+                <Phone className="h-4 w-4 text-[#7AD085] shrink-0" />
                 <span dir="ltr">{whatsappNumber}</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <MessageCircle className="h-4 w-4 text-[#36B6FF] shrink-0" />
+                <MessageCircle className="h-4 w-4 text-[#7AD085] shrink-0" />
                 <a
                   href={`https://wa.me/${waIntl}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#36B6FF]"
+                  className="hover:text-[#7AD085]"
                 >
                   {t.actions.whatsappContact}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 text-[#36B6FF] shrink-0" />
+                <Mail className="h-4 w-4 text-[#7AD085] shrink-0" />
                 <span>care@nursenow.eg</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <MapPin className="h-4 w-4 text-[#36B6FF] shrink-0" />
+                <MapPin className="h-4 w-4 text-[#7AD085] shrink-0" />
                 <span>{lang === "ar" ? "الإسكندرية، مصر" : "Alexandria, Egypt"}</span>
               </li>
             </ul>
@@ -93,8 +93,8 @@ export function Footer({ whatsappNumber = "01224274670" }: { whatsappNumber?: st
             <h3 className="mb-4 text-sm font-bold text-white">
               {lang === "ar" ? "ساعات العمل" : "Working Hours"}
             </h3>
-            <div className="rounded-2xl bg-[#1D2A3A] p-4 border border-slate-700/70 space-y-2">
-              <div className="flex items-center gap-2 text-[#36B6FF] font-semibold text-sm">
+            <div className="rounded-2xl bg-[#172818] p-4 border border-slate-700/70 space-y-2">
+              <div className="flex items-center gap-2 text-[#7AD085] font-semibold text-sm">
                 <Clock className="h-4 w-4" />
                 <span>24/7</span>
               </div>

@@ -47,7 +47,7 @@ export default async function NurseProfilePage({
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-8">
             <div className="flex flex-col sm:flex-row gap-6 items-start">
-              <div className="h-44 w-44 rounded-2xl bg-[#EAF3FF] overflow-hidden shrink-0 border border-slate-200">
+              <div className="h-44 w-44 rounded-2xl bg-[#EEF9F0] overflow-hidden shrink-0 border border-slate-200">
                 {nurse.photoUrl ? (
                   <img
                     src={nurse.photoUrl}
@@ -55,7 +55,7 @@ export default async function NurseProfilePage({
                     className="h-full w-full object-cover"
                   />
                 ) : (
-                  <div className="flex h-full items-center justify-center text-[#087FF5]">
+                  <div className="flex h-full items-center justify-center text-[#2E8B57]">
                     <UserCheck className="h-14 w-14" />
                   </div>
                 )}
@@ -66,7 +66,7 @@ export default async function NurseProfilePage({
                   <span
                     className={`rounded-full px-3 py-1 text-xs font-bold ${
                       nurse.isAvailable
-                        ? "bg-[#EAF3FF] text-[#087FF5]"
+                        ? "bg-[#EEF9F0] text-[#2E8B57]"
                         : "bg-slate-100 text-slate-600"
                     }`}
                   >
@@ -83,15 +83,15 @@ export default async function NurseProfilePage({
                 <h1 className="text-2xl sm:text-3xl font-extrabold text-[#111827]">
                   {isAr ? nurse.name : nurse.nameEn || nurse.name}
                 </h1>
-                <p className="text-sm font-bold text-[#087FF5]">
+                <p className="text-sm font-bold text-[#2E8B57]">
                   {isAr ? nurse.specialty : nurse.specialtyEn || nurse.specialty}
                 </p>
-                <p className="text-sm leading-relaxed text-[#26364A]">
+                <p className="text-sm leading-relaxed text-[#1F3520]">
                   {isAr ? nurse.description : nurse.descriptionEn || nurse.description}
                 </p>
 
-                <div className="flex items-center gap-2 text-xs font-bold text-[#26364A] pt-1">
-                  <Clock className="h-4 w-4 text-[#087FF5]" />
+                <div className="flex items-center gap-2 text-xs font-bold text-[#1F3520] pt-1">
+                  <Clock className="h-4 w-4 text-[#2E8B57]" />
                   <span>
                     {isAr ? "ساعات العمل:" : "Working Hours:"} {nurse.workingHours}
                   </span>
@@ -111,12 +111,12 @@ export default async function NurseProfilePage({
                       className="flex items-center justify-between rounded-2xl border border-slate-200 p-4"
                     >
                       <div className="flex items-center gap-2">
-                        <CheckCircle2 className="h-4 w-4 text-[#087FF5]" />
+                        <CheckCircle2 className="h-4 w-4 text-[#2E8B57]" />
                         <span className="text-sm font-bold text-[#111827]">
                           {isAr ? ns.service.name : ns.service.nameEn || ns.service.name}
                         </span>
                       </div>
-                      <span className="text-sm font-extrabold text-[#087FF5]">
+                      <span className="text-sm font-extrabold text-[#2E8B57]">
                         {formatCurrency(ns.service.price)}
                       </span>
                     </div>
@@ -128,7 +128,7 @@ export default async function NurseProfilePage({
             <div className="border-t border-slate-100 pt-6 flex justify-end">
               <Link
                 href={`/order?nurseId=${nurse.id}`}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#087FF5] px-6 py-3 text-sm font-bold text-white shadow-[0_4px_14px_rgba(8,127,245,0.3)] hover:bg-[#0668CC]"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#2E8B57] px-6 py-3 text-sm font-bold text-white shadow-[0_4px_14px_rgba(46,139,87,0.3)] hover:bg-[#236E44]"
               >
                 <CalendarCheck className="h-4 w-4" />
                 {t.actions.bookNow}

@@ -70,7 +70,7 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#EAF3FF]/50 p-4">
+    <div className="min-h-screen flex items-center justify-center bg-[#EEF9F0]/50 p-4">
       <div className="w-full max-w-md space-y-6">
         <div className="text-center space-y-2">
           <div className="flex justify-center">
@@ -88,7 +88,7 @@ export default function ForgotPasswordPage() {
             </div>
           )}
           {message && (
-            <div className="rounded-xl border border-[#087FF5]/30 bg-[#EAF3FF] px-4 py-3 text-sm font-semibold text-[#087FF5]">
+            <div className="rounded-xl border border-[#2E8B57]/30 bg-[#EEF9F0] px-4 py-3 text-sm font-semibold text-[#2E8B57]">
               {message}
             </div>
           )}
@@ -97,7 +97,7 @@ export default function ForgotPasswordPage() {
             <form onSubmit={handleRequest} className="space-y-4">
               <div>
                 <label className="text-xs font-bold text-[#111827] flex items-center gap-1.5 mb-1">
-                  <Mail className="h-3.5 w-3.5 text-[#087FF5]" />
+                  <Mail className="h-3.5 w-3.5 text-[#2E8B57]" />
                   {isAr ? "البريد الإلكتروني المسجل" : "Registered Email"}
                 </label>
                 <Input
@@ -118,7 +118,7 @@ export default function ForgotPasswordPage() {
             <form onSubmit={handleReset} className="space-y-4">
               <div>
                 <label className="text-xs font-bold text-[#111827] flex items-center gap-1.5 mb-1">
-                  <KeyRound className="h-3.5 w-3.5 text-[#087FF5]" />
+                  <KeyRound className="h-3.5 w-3.5 text-[#2E8B57]" />
                   {isAr ? "رمز الاستعادة" : "Reset Token"}
                 </label>
                 <Input
@@ -129,7 +129,7 @@ export default function ForgotPasswordPage() {
               </div>
               <div>
                 <label className="text-xs font-bold text-[#111827] flex items-center gap-1.5 mb-1">
-                  <Lock className="h-3.5 w-3.5 text-[#087FF5]" />
+                  <Lock className="h-3.5 w-3.5 text-[#2E8B57]" />
                   {isAr ? "كلمة المرور الجديدة" : "New Password"}
                 </label>
                 <Input
@@ -150,7 +150,7 @@ export default function ForgotPasswordPage() {
           <div className="text-center pt-2">
             <Link
               href="/login"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#087FF5] hover:underline"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#2E8B57] hover:underline"
             >
               <BackArrow className="h-3.5 w-3.5" />
               {isAr ? "العودة لتسجيل الدخول" : "Back to Sign In"}

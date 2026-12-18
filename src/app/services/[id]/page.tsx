@@ -73,7 +73,7 @@ export default async function ServiceDetailsPage({
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs">
             <div className="lg:col-span-2 space-y-6">
               <div className="flex items-center gap-3">
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EAF3FF] text-[#087FF5]">
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EEF9F0] text-[#2E8B57]">
                   <MedicalIcon name={service.iconName} className="h-7 w-7" />
                 </div>
                 <div>
@@ -81,7 +81,7 @@ export default async function ServiceDetailsPage({
                     {name}
                   </h1>
                   {service.duration && (
-                    <span className="mt-1 inline-flex items-center gap-1.5 text-xs font-semibold text-[#087FF5]">
+                    <span className="mt-1 inline-flex items-center gap-1.5 text-xs font-semibold text-[#2E8B57]">
                       <Clock className="h-3.5 w-3.5" />
                       {service.duration}
                     </span>
@@ -89,7 +89,7 @@ export default async function ServiceDetailsPage({
                 </div>
               </div>
 
-              <p className="text-base leading-relaxed text-[#26364A]">{desc}</p>
+              <p className="text-base leading-relaxed text-[#1F3520]">{desc}</p>
 
               {Array.isArray(service.details) && service.details.length > 0 && (
                 <div className="space-y-2.5 pt-2">
@@ -100,9 +100,9 @@ export default async function ServiceDetailsPage({
                     {service.details.map((d, i) => (
                       <li
                         key={i}
-                        className="flex items-center gap-2 rounded-xl bg-[#EAF3FF]/60 px-3.5 py-2.5 text-sm font-medium text-[#26364A]"
+                        className="flex items-center gap-2 rounded-xl bg-[#EEF9F0]/60 px-3.5 py-2.5 text-sm font-medium text-[#1F3520]"
                       >
-                        <CheckCircle2 className="h-4 w-4 text-[#087FF5] shrink-0" />
+                        <CheckCircle2 className="h-4 w-4 text-[#2E8B57] shrink-0" />
                         <span>{d}</span>
                       </li>
                     ))}
@@ -120,7 +120,7 @@ export default async function ServiceDetailsPage({
                       <Link
                         key={n.id}
                         href={`/nurses/${n.id}`}
-                        className="flex items-center gap-3 rounded-2xl border border-slate-200 p-3 hover:border-[#087FF5] transition-colors"
+                        className="flex items-center gap-3 rounded-2xl border border-slate-200 p-3 hover:border-[#2E8B57] transition-colors"
                       >
                         {n.photoUrl ? (
                           <img
@@ -129,7 +129,7 @@ export default async function ServiceDetailsPage({
                             className="h-12 w-12 rounded-xl object-cover"
                           />
                         ) : (
-                          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#EAF3FF] text-[#087FF5]">
+                          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#EEF9F0] text-[#2E8B57]">
                             <UserCheck className="h-6 w-6" />
                           </div>
                         )}
@@ -137,7 +137,7 @@ export default async function ServiceDetailsPage({
                           <p className="text-sm font-bold text-[#111827]">
                             {isAr ? n.name : n.nameEn || n.name}
                           </p>
-                          <p className="text-xs text-[#087FF5]">
+                          <p className="text-xs text-[#2E8B57]">
                             {isAr ? n.specialty : n.specialtyEn || n.specialty}
                           </p>
                         </div>
@@ -156,18 +156,18 @@ export default async function ServiceDetailsPage({
                   className="h-52 w-full rounded-2xl object-cover border border-slate-100"
                 />
               )}
-              <div className="rounded-2xl bg-[#EAF3FF] border border-[#087FF5]/20 p-5 space-y-4">
+              <div className="rounded-2xl bg-[#EEF9F0] border border-[#2E8B57]/20 p-5 space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-bold text-[#26364A]">
+                  <span className="text-sm font-bold text-[#1F3520]">
                     {isAr ? "سعر الخدمة" : "Service Price"}
                   </span>
-                  <span className="text-2xl font-black text-[#087FF5]">
+                  <span className="text-2xl font-black text-[#2E8B57]">
                     {formatCurrency(service.price)}
                   </span>
                 </div>
                 <Link
                   href={`/order?serviceId=${service.id}`}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#087FF5] py-3 text-sm font-bold text-white shadow-[0_4px_14px_rgba(8,127,245,0.3)] hover:bg-[#0668CC] transition-colors"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#2E8B57] py-3 text-sm font-bold text-white shadow-[0_4px_14px_rgba(46,139,87,0.3)] hover:bg-[#236E44] transition-colors"
                 >
                   {t.actions.bookNow}
                   <ArrowIcon className="h-4 w-4" />
@@ -187,11 +187,11 @@ export default async function ServiceDetailsPage({
                   <Link
                     key={r.id}
                     href={`/services/${r.id}`}
-                    className="rounded-2xl border border-slate-200 bg-white p-5 hover:border-[#087FF5] transition-colors space-y-2"
+                    className="rounded-2xl border border-slate-200 bg-white p-5 hover:border-[#2E8B57] transition-colors space-y-2"
                   >
                     <div className="flex items-center justify-between">
-                      <MedicalIcon name={r.iconName} className="h-5 w-5 text-[#087FF5]" />
-                      <span className="text-sm font-extrabold text-[#087FF5]">
+                      <MedicalIcon name={r.iconName} className="h-5 w-5 text-[#2E8B57]" />
+                      <span className="text-sm font-extrabold text-[#2E8B57]">
                         {formatCurrency(r.price)}
                       </span>
                     </div>

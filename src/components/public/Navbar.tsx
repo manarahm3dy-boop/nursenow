@@ -41,9 +41,9 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
       {/* Top utility bar with Language Switcher & PWA Install */}
-      <div className="border-b border-slate-100 bg-[#EAF3FF]/60">
+      <div className="border-b border-slate-100 bg-[#EEF9F0]/60">
         <div className="mx-auto flex h-10 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3 text-xs font-semibold text-[#26364A]">
+          <div className="flex items-center gap-3 text-xs font-semibold text-[#1F3520]">
             <span dir="ltr">01224274670</span>
           </div>
           <div className="flex items-center gap-2">
@@ -70,8 +70,8 @@ export function Navbar() {
                 className={cn(
                   "rounded-xl px-3.5 py-2 text-sm font-semibold transition-colors",
                   active
-                    ? "bg-[#EAF3FF] text-[#087FF5]"
-                    : "text-[#26364A] hover:bg-slate-100 hover:text-[#111827]"
+                    ? "bg-[#EEF9F0] text-[#2E8B57]"
+                    : "text-[#1F3520] hover:bg-slate-100 hover:text-[#111827]"
                 )}
               >
                 {item.label}
@@ -85,17 +85,17 @@ export function Navbar() {
             <>
               <Link
                 href="/profile"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-[#26364A] hover:bg-[#EAF3FF] hover:text-[#087FF5] transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-[#1F3520] hover:bg-[#EEF9F0] hover:text-[#2E8B57] transition-colors"
               >
-                <UserCircle className="h-4 w-4 text-[#087FF5]" />
+                <UserCircle className="h-4 w-4 text-[#2E8B57]" />
                 {t.nav.profile}
               </Link>
               {isStaff && (
                 <Link
                   href="/admin"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#26364A] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#111827] transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#1F3520] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#111827] transition-colors"
                 >
-                  <ShieldCheck className="h-4 w-4 text-[#36B6FF]" />
+                  <ShieldCheck className="h-4 w-4 text-[#7AD085]" />
                   {t.nav.admin}
                 </Link>
               )}
@@ -103,15 +103,15 @@ export function Navbar() {
           ) : (
             <Link
               href="/login"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-[#26364A] hover:bg-[#EAF3FF] hover:text-[#087FF5] transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-[#1F3520] hover:bg-[#EEF9F0] hover:text-[#2E8B57] transition-colors"
             >
-              <LogIn className="h-4 w-4 text-[#087FF5]" />
+              <LogIn className="h-4 w-4 text-[#2E8B57]" />
               {t.nav.login}
             </Link>
           )}
           <Link
             href="/order"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#087FF5] px-4 py-2 text-sm font-bold text-white shadow-[0_4px_14px_rgba(8,127,245,0.28)] hover:bg-[#0668CC] transition-colors"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#2E8B57] px-4 py-2 text-sm font-bold text-white shadow-[0_4px_14px_rgba(46,139,87,0.28)] hover:bg-[#236E44] transition-colors"
           >
             <CalendarCheck className="h-4 w-4" />
             {t.hero.bookBtn}
@@ -121,7 +121,7 @@ export function Navbar() {
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="md:hidden rounded-xl p-2 text-[#26364A] hover:bg-slate-100"
+          className="md:hidden rounded-xl p-2 text-[#1F3520] hover:bg-slate-100"
           aria-label="Menu"
         >
           {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -135,7 +135,7 @@ export function Navbar() {
               key={item.href}
               href={item.href}
               onClick={() => setOpen(false)}
-              className="block rounded-xl px-3.5 py-2.5 text-sm font-semibold text-[#26364A] hover:bg-[#EAF3FF] hover:text-[#087FF5]"
+              className="block rounded-xl px-3.5 py-2.5 text-sm font-semibold text-[#1F3520] hover:bg-[#EEF9F0] hover:text-[#2E8B57]"
             >
               {item.label}
             </Link>
@@ -144,7 +144,7 @@ export function Navbar() {
             <Link
               href="/order"
               onClick={() => setOpen(false)}
-              className="flex items-center justify-center gap-2 rounded-xl bg-[#087FF5] px-4 py-2.5 text-sm font-bold text-white"
+              className="flex items-center justify-center gap-2 rounded-xl bg-[#2E8B57] px-4 py-2.5 text-sm font-bold text-white"
             >
               {t.hero.bookBtn}
             </Link>
@@ -152,7 +152,7 @@ export function Navbar() {
               <Link
                 href="/profile"
                 onClick={() => setOpen(false)}
-                className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-[#26364A]"
+                className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-[#1F3520]"
               >
                 {t.nav.profile}
               </Link>
@@ -160,7 +160,7 @@ export function Navbar() {
               <Link
                 href="/login"
                 onClick={() => setOpen(false)}
-                className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-[#26364A]"
+                className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-[#1F3520]"
               >
                 {t.nav.login}
               </Link>

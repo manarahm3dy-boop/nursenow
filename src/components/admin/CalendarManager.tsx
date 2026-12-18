@@ -94,10 +94,10 @@ export function CalendarManager() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-extrabold text-[#111827] flex items-center gap-2">
-            <CalendarDays className="h-6 w-6 text-[#087FF5]" />
+            <CalendarDays className="h-6 w-6 text-[#2E8B57]" />
             {isAr ? "تقويم الحجوزات" : "Booking Calendar"}
           </h1>
-          <p className="text-sm text-[#26364A] mt-1">
+          <p className="text-sm text-[#1F3520] mt-1">
             {isAr
               ? "عرض المواعيد اليومية والأسبوعية والشهرية ومنع تعارض الممرضين"
               : "Daily, weekly, and monthly schedule with conflict prevention"}
@@ -112,7 +112,7 @@ export function CalendarManager() {
                 type="button"
                 onClick={() => setView(v)}
                 className={`rounded-lg px-3 py-1.5 text-xs font-bold cursor-pointer ${
-                  view === v ? "bg-[#087FF5] text-white" : "text-[#26364A]"
+                  view === v ? "bg-[#2E8B57] text-white" : "text-[#1F3520]"
                 }`}
               >
                 {v === "day"
@@ -146,7 +146,7 @@ export function CalendarManager() {
 
       {loading ? (
         <div className="flex h-64 items-center justify-center rounded-2xl border border-slate-200 bg-white">
-          <Loader2 className="h-8 w-8 animate-spin text-[#087FF5]" />
+          <Loader2 className="h-8 w-8 animate-spin text-[#2E8B57]" />
         </div>
       ) : (
         <div
@@ -167,7 +167,7 @@ export function CalendarManager() {
               <div
                 key={day.toISOString()}
                 className={`rounded-2xl border bg-white p-3 min-h-[140px] flex flex-col space-y-2 ${
-                  isToday ? "border-[#087FF5] ring-1 ring-[#087FF5]/30" : "border-slate-200"
+                  isToday ? "border-[#2E8B57] ring-1 ring-[#2E8B57]/30" : "border-slate-200"
                 }`}
               >
                 <div className="flex items-center justify-between border-b border-slate-100 pb-2 text-xs">
@@ -179,7 +179,7 @@ export function CalendarManager() {
                     }).format(day)}
                   </span>
                   {dayOrders.length > 0 && (
-                    <span className="rounded-full bg-[#EAF3FF] px-2 py-0.5 text-[10px] font-bold text-[#087FF5]">
+                    <span className="rounded-full bg-[#EEF9F0] px-2 py-0.5 text-[10px] font-bold text-[#2E8B57]">
                       {dayOrders.length}
                     </span>
                   )}
@@ -193,10 +193,10 @@ export function CalendarManager() {
                         key={ord.id}
                         type="button"
                         onClick={() => setSelected(ord)}
-                        className="w-full text-right rounded-xl border border-slate-200 bg-[#EAF3FF]/50 p-2 text-[11px] hover:border-[#087FF5] transition-colors cursor-pointer space-y-0.5"
+                        className="w-full text-right rounded-xl border border-slate-200 bg-[#EEF9F0]/50 p-2 text-[11px] hover:border-[#2E8B57] transition-colors cursor-pointer space-y-0.5"
                       >
                         <div className="flex items-center justify-between">
-                          <span className="font-bold text-[#087FF5]" dir="ltr">
+                          <span className="font-bold text-[#2E8B57]" dir="ltr">
                             {new Date(ord.scheduledAt).toTimeString().slice(0, 5)}
                           </span>
                           <Badge className={`${meta.badgeBg} text-[9px] px-1.5 py-0`}>
@@ -224,15 +224,15 @@ export function CalendarManager() {
       >
         {selected && (
           <div className="space-y-3 text-sm">
-            <p className="flex items-center gap-2 text-[#26364A]">
-              <Clock className="h-4 w-4 text-[#087FF5]" />
+            <p className="flex items-center gap-2 text-[#1F3520]">
+              <Clock className="h-4 w-4 text-[#2E8B57]" />
               {formatDateAr(selected.scheduledAt)}
             </p>
             <p className="font-bold text-[#111827]">
               {selected.serviceNameSnapshot} — {formatCurrency(selected.priceSnapshot)}
             </p>
             {selected.nurse && (
-              <p className="flex items-center gap-2 text-xs font-bold text-[#087FF5]">
+              <p className="flex items-center gap-2 text-xs font-bold text-[#2E8B57]">
                 <UserCheck className="h-4 w-4" />
                 {isAr ? selected.nurse.name : selected.nurse.nameEn || selected.nurse.name}
               </p>

@@ -16,7 +16,7 @@ export default async function AdminLayout({
   }
 
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#EAF3FF]/40" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[#EEF9F0]/40" />}>
       <AdminShell user={user}>{children}</AdminShell>
     </Suspense>
   );

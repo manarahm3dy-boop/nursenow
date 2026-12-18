@@ -78,7 +78,7 @@ export function SettingsManager({ initialTab = "general" }: { initialTab?: strin
             ? "الإعدادات العامة"
             : "General Settings"}
         </h1>
-        <p className="text-sm text-[#26364A] mt-1">
+        <p className="text-sm text-[#1F3520] mt-1">
           {isAr
             ? "إدارة رقم محفظة Orange Cash، رقم واتساب، وإعدادات اللغة الافتراضية"
             : "Configure Orange Cash wallet number, WhatsApp contact, and language preferences"}
@@ -90,7 +90,7 @@ export function SettingsManager({ initialTab = "general" }: { initialTab?: strin
           type="button"
           onClick={() => setTab("general")}
           className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-bold cursor-pointer ${
-            tab === "general" ? "bg-[#087FF5] text-white" : "text-[#26364A]"
+            tab === "general" ? "bg-[#2E8B57] text-white" : "text-[#1F3520]"
           }`}
         >
           <Settings className="h-4 w-4" />
@@ -100,7 +100,7 @@ export function SettingsManager({ initialTab = "general" }: { initialTab?: strin
           type="button"
           onClick={() => setTab("language")}
           className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-bold cursor-pointer ${
-            tab === "language" ? "bg-[#087FF5] text-white" : "text-[#26364A]"
+            tab === "language" ? "bg-[#2E8B57] text-white" : "text-[#1F3520]"
           }`}
         >
           <Languages className="h-4 w-4" />
@@ -110,7 +110,7 @@ export function SettingsManager({ initialTab = "general" }: { initialTab?: strin
 
       {loading ? (
         <div className="flex h-48 items-center justify-center rounded-2xl border border-slate-200 bg-white">
-          <Loader2 className="h-7 w-7 animate-spin text-[#087FF5]" />
+          <Loader2 className="h-7 w-7 animate-spin text-[#2E8B57]" />
         </div>
       ) : (
         <form
@@ -120,7 +120,7 @@ export function SettingsManager({ initialTab = "general" }: { initialTab?: strin
           {tab === "general" ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="text-xs font-bold text-[#26364A]">
+                <label className="text-xs font-bold text-[#1F3520]">
                   {isAr ? "رقم محفظة Orange Cash *" : "Orange Cash Wallet Number *"}
                 </label>
                 <Input
@@ -134,7 +134,7 @@ export function SettingsManager({ initialTab = "general" }: { initialTab?: strin
                 />
               </div>
               <div>
-                <label className="text-xs font-bold text-[#26364A]">
+                <label className="text-xs font-bold text-[#1F3520]">
                   {isAr ? "رقم واتساب للتواصل *" : "WhatsApp Number *"}
                 </label>
                 <Input
@@ -148,7 +148,7 @@ export function SettingsManager({ initialTab = "general" }: { initialTab?: strin
                 />
               </div>
               <div>
-                <label className="text-xs font-bold text-[#26364A]">
+                <label className="text-xs font-bold text-[#1F3520]">
                   {isAr ? "اسم المنصة" : "Platform Name"}
                 </label>
                 <Input
@@ -157,7 +157,7 @@ export function SettingsManager({ initialTab = "general" }: { initialTab?: strin
                 />
               </div>
               <div>
-                <label className="text-xs font-bold text-[#26364A]">
+                <label className="text-xs font-bold text-[#1F3520]">
                   {isAr ? "البريد الإلكتروني للدعم" : "Support Email"}
                 </label>
                 <Input
@@ -171,7 +171,7 @@ export function SettingsManager({ initialTab = "general" }: { initialTab?: strin
                 />
               </div>
               <div>
-                <label className="text-xs font-bold text-[#26364A]">
+                <label className="text-xs font-bold text-[#1F3520]">
                   {isAr ? "المدينة (عربي)" : "City (Arabic)"}
                 </label>
                 <Input
@@ -180,7 +180,7 @@ export function SettingsManager({ initialTab = "general" }: { initialTab?: strin
                 />
               </div>
               <div>
-                <label className="text-xs font-bold text-[#26364A]">
+                <label className="text-xs font-bold text-[#1F3520]">
                   {isAr ? "المدينة (إنجليزي)" : "City (English)"}
                 </label>
                 <Input
@@ -192,13 +192,13 @@ export function SettingsManager({ initialTab = "general" }: { initialTab?: strin
           ) : (
             <div className="space-y-4">
               <div>
-                <label className="text-xs font-bold text-[#26364A] block mb-2">
+                <label className="text-xs font-bold text-[#1F3520] block mb-2">
                   {isAr ? "تبديل لغة العرض الحالية:" : "Switch Current Display Language:"}
                 </label>
                 <LanguageSwitcher />
               </div>
               <div>
-                <label className="text-xs font-bold text-[#26364A]">
+                <label className="text-xs font-bold text-[#1F3520]">
                   {isAr ? "اللغة الافتراضية للموقع" : "Default Platform Language"}
                 </label>
                 <Select

@@ -11,7 +11,7 @@ export function BrandLogo({
   className?: string;
 }) {
   const heightClass =
-    size === "sm" ? "h-8" : size === "lg" ? "h-14" : "h-10";
+    size === "sm" ? "h-9" : size === "lg" ? "h-16" : "h-11";
 
   return (
     <div
@@ -22,8 +22,8 @@ export function BrandLogo({
       )}
     >
       <img
-        src="/logo.png"
-        alt="Nurse Now"
+        src="/logo.jpg"
+        alt="Nurse Now — Professional Nursing Care at Home"
         className={cn("w-auto object-contain", heightClass)}
       />
     </div>

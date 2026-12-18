@@ -50,7 +50,7 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#EAF3FF] via-white to-[#EAF3FF]/60 p-4">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#EEF9F0] via-white to-[#EEF9F0]/60 p-4">
       <div className="w-full max-w-md space-y-6">
         <div className="flex justify-center">
           <LanguageSwitcher />
@@ -77,7 +77,7 @@ export default function RegisterPage() {
 
           <div className="space-y-1">
             <label className="text-xs font-bold text-[#111827] flex items-center gap-1.5">
-              <User className="h-3.5 w-3.5 text-[#087FF5]" />
+              <User className="h-3.5 w-3.5 text-[#2E8B57]" />
               {isAr ? "الاسم الكامل *" : "Full Name *"}
             </label>
             <Input
@@ -89,7 +89,7 @@ export default function RegisterPage() {
 
           <div className="space-y-1">
             <label className="text-xs font-bold text-[#111827] flex items-center gap-1.5">
-              <Mail className="h-3.5 w-3.5 text-[#087FF5]" />
+              <Mail className="h-3.5 w-3.5 text-[#2E8B57]" />
               {isAr ? "البريد الإلكتروني *" : "Email *"}
             </label>
             <Input
@@ -104,7 +104,7 @@ export default function RegisterPage() {
 
           <div className="space-y-1">
             <label className="text-xs font-bold text-[#111827] flex items-center gap-1.5">
-              <Phone className="h-3.5 w-3.5 text-[#087FF5]" />
+              <Phone className="h-3.5 w-3.5 text-[#2E8B57]" />
               {isAr ? "رقم الهاتف / واتساب *" : "Phone / WhatsApp *"}
             </label>
             <Input
@@ -119,7 +119,7 @@ export default function RegisterPage() {
 
           <div className="space-y-1">
             <label className="text-xs font-bold text-[#111827] flex items-center gap-1.5">
-              <MapPin className="h-3.5 w-3.5 text-[#087FF5]" />
+              <MapPin className="h-3.5 w-3.5 text-[#2E8B57]" />
               {isAr ? "العنوان (الإسكندرية)" : "Address (Alexandria)"}
             </label>
             <Input
@@ -130,7 +130,7 @@ export default function RegisterPage() {
 
           <div className="space-y-1">
             <label className="text-xs font-bold text-[#111827] flex items-center gap-1.5">
-              <Lock className="h-3.5 w-3.5 text-[#087FF5]" />
+              <Lock className="h-3.5 w-3.5 text-[#2E8B57]" />
               {isAr ? "كلمة المرور (8 أحرف فأكثر) *" : "Password (8+ chars) *"}
             </label>
             <Input
@@ -157,9 +157,9 @@ export default function RegisterPage() {
             )}
           </Button>
 
-          <p className="text-center text-xs text-[#26364A]">
+          <p className="text-center text-xs text-[#1F3520]">
             {isAr ? "لديك حساب بالفعل؟" : "Already have an account?"}{" "}
-            <Link href="/login" className="font-bold text-[#087FF5] hover:underline">
+            <Link href="/login" className="font-bold text-[#2E8B57] hover:underline">
               {isAr ? "تسجيل الدخول" : "Sign In"}
             </Link>
           </p>

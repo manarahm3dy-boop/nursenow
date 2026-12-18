@@ -79,8 +79,8 @@ export const ORDER_STATUS_META: Record<
   NEW: {
     labelAr: "جديد",
     labelEn: "New",
-    colorClass: "text-[#087FF5]",
-    badgeBg: "bg-[#EAF3FF] text-[#087FF5] border-[#087FF5]/30",
+    colorClass: "text-[#2E8B57]",
+    badgeBg: "bg-[#EEF9F0] text-[#2E8B57] border-[#2E8B57]/30",
   },
   UNDER_REVIEW: {
     labelAr: "قيد المراجعة",
@@ -103,8 +103,8 @@ export const ORDER_STATUS_META: Record<
   NURSE_ASSIGNED: {
     labelAr: "تم تعيين ممرض",
     labelEn: "Nurse Assigned",
-    colorClass: "text-[#26364A]",
-    badgeBg: "bg-slate-100 text-[#26364A] border-slate-300",
+    colorClass: "text-[#1F3520]",
+    badgeBg: "bg-slate-100 text-[#1F3520] border-slate-300",
   },
   IN_PROGRESS: {
     labelAr: "جاري التنفيذ",
@@ -143,7 +143,7 @@ export const PAYMENT_STATUS_META: Record<
   PAID: {
     labelAr: "مدفوع ومؤكد",
     labelEn: "Paid",
-    badgeBg: "bg-[#EAF3FF] text-[#087FF5] border-[#087FF5]/30",
+    badgeBg: "bg-[#EEF9F0] text-[#2E8B57] border-[#2E8B57]/30",
   },
   REJECTED: {
     labelAr: "مرفوض",

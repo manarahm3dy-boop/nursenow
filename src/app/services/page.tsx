@@ -31,7 +31,7 @@ export default async function ServicesPage() {
             <h1 className="text-3xl font-extrabold text-[#111827] sm:text-4xl">
               {t.sections.servicesTitle}
             </h1>
-            <p className="mt-3 text-base text-[#26364A] max-w-2xl">
+            <p className="mt-3 text-base text-[#1F3520] max-w-2xl">
               {t.sections.servicesSubtitle}
             </p>
           </div>

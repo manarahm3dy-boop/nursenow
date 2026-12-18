@@ -160,7 +160,7 @@ export function CustomerProfile({
   if (loading) {
     return (
       <div className="flex h-64 items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-[#087FF5]" />
+        <Loader2 className="h-8 w-8 animate-spin text-[#2E8B57]" />
       </div>
     );
   }
@@ -172,16 +172,16 @@ export function CustomerProfile({
           <h1 className="text-2xl font-extrabold text-[#111827]">
             {isAr ? "حسابي وحجوزاتي" : "My Profile & Bookings"}
           </h1>
-          <p className="text-sm text-[#26364A] mt-1">{userForm.email}</p>
+          <p className="text-sm text-[#1F3520] mt-1">{userForm.email}</p>
         </div>
         <div className="flex items-center gap-2">
           <a
             href={`https://wa.me/${waIntl}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-[#26364A] hover:bg-[#EAF3FF]"
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-[#1F3520] hover:bg-[#EEF9F0]"
           >
-            <MessageCircle className="h-4 w-4 text-[#087FF5]" />
+            <MessageCircle className="h-4 w-4 text-[#2E8B57]" />
             {isAr ? "تواصل مع الدعم" : "Contact Support"}
           </a>
           <Button variant="outline" size="sm" onClick={handleLogout}>
@@ -198,12 +198,12 @@ export function CustomerProfile({
           className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs space-y-4 h-fit"
         >
           <h2 className="text-base font-extrabold text-[#111827] flex items-center gap-2">
-            <User className="h-4 w-4 text-[#087FF5]" />
+            <User className="h-4 w-4 text-[#2E8B57]" />
             {isAr ? "البيانات الشخصية" : "Personal Information"}
           </h2>
 
           <div>
-            <label className="text-xs font-bold text-[#26364A]">
+            <label className="text-xs font-bold text-[#1F3520]">
               {isAr ? "الاسم" : "Name"}
             </label>
             <Input
@@ -213,7 +213,7 @@ export function CustomerProfile({
             />
           </div>
           <div>
-            <label className="text-xs font-bold text-[#26364A]">
+            <label className="text-xs font-bold text-[#1F3520]">
               {isAr ? "الهاتف" : "Phone"}
             </label>
             <Input
@@ -225,7 +225,7 @@ export function CustomerProfile({
             />
           </div>
           <div>
-            <label className="text-xs font-bold text-[#26364A]">
+            <label className="text-xs font-bold text-[#1F3520]">
               {isAr ? "العنوان" : "Address"}
             </label>
             <Input
@@ -248,12 +248,12 @@ export function CustomerProfile({
         <div className="lg:col-span-2 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-extrabold text-[#111827] flex items-center gap-2">
-              <Calendar className="h-5 w-5 text-[#087FF5]" />
+              <Calendar className="h-5 w-5 text-[#2E8B57]" />
               {isAr ? "سجل الحجوزات" : "Booking History"} ({bookings.length})
             </h2>
             <Link
               href="/order"
-              className="rounded-xl bg-[#087FF5] px-4 py-2 text-xs font-bold text-white hover:bg-[#0668CC]"
+              className="rounded-xl bg-[#2E8B57] px-4 py-2 text-xs font-bold text-white hover:bg-[#236E44]"
             >
               {isAr ? "حجز جديد" : "New Booking"}
             </Link>
@@ -282,7 +282,7 @@ export function CustomerProfile({
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
-                        <span className="text-xs font-black text-[#087FF5]" dir="ltr">
+                        <span className="text-xs font-black text-[#2E8B57]" dir="ltr">
                           {b.orderNumber}
                         </span>
                         <h3 className="text-base font-bold text-[#111827]">
@@ -299,17 +299,17 @@ export function CustomerProfile({
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between text-xs text-[#26364A] gap-2">
+                    <div className="flex flex-wrap items-center justify-between text-xs text-[#1F3520] gap-2">
                       <span>
                         {isAr ? "الموعد:" : "Scheduled:"} {formatDateAr(b.scheduledAt)}
                       </span>
-                      <span className="font-extrabold text-[#087FF5] text-sm">
+                      <span className="font-extrabold text-[#2E8B57] text-sm">
                         {formatCurrency(b.priceSnapshot)}
                       </span>
                     </div>
 
                     {b.nurse && (
-                      <p className="text-xs text-[#26364A]">
+                      <p className="text-xs text-[#1F3520]">
                         {isAr ? "الممرض المعين:" : "Assigned Nurse:"}{" "}
                         <strong>{isAr ? b.nurse.name : b.nurse.nameEn || b.nurse.name}</strong>
                       </p>
@@ -350,11 +350,11 @@ export function CustomerProfile({
       >
         {payModalOrder && (
           <form onSubmit={handleSubmitReceipt} className="space-y-4">
-            <div className="rounded-xl bg-[#EAF3FF] p-4 space-y-1">
-              <p className="text-xs text-[#26364A]">
+            <div className="rounded-xl bg-[#EEF9F0] p-4 space-y-1">
+              <p className="text-xs text-[#1F3520]">
                 {isAr ? "رقم محفظة Orange Cash" : "Orange Cash Wallet"}
               </p>
-              <p className="text-xl font-black text-[#087FF5]" dir="ltr">
+              <p className="text-xl font-black text-[#2E8B57]" dir="ltr">
                 {walletNumber}
               </p>
               <p className="text-xs font-bold text-[#111827]">
@@ -364,7 +364,7 @@ export function CustomerProfile({
             </div>
 
             <div>
-              <label className="text-xs font-bold text-[#26364A]">
+              <label className="text-xs font-bold text-[#1F3520]">
                 {isAr ? "رقم مرجع التحويل *" : "Transaction Reference *"}
               </label>
               <Input
@@ -375,10 +375,10 @@ export function CustomerProfile({
             </div>
 
             <div>
-              <label className="text-xs font-bold text-[#26364A]">
+              <label className="text-xs font-bold text-[#1F3520]">
                 {isAr ? "صورة إيصال التحويل *" : "Receipt Screenshot *"}
               </label>
-              <label className="mt-1 flex items-center justify-center gap-2 rounded-xl border border-dashed border-[#087FF5]/50 p-4 text-xs font-bold text-[#087FF5] cursor-pointer">
+              <label className="mt-1 flex items-center justify-center gap-2 rounded-xl border border-dashed border-[#2E8B57]/50 p-4 text-xs font-bold text-[#2E8B57] cursor-pointer">
                 <Upload className="h-4 w-4" />
                 <span>{receiptFile ? receiptFile.name : isAr ? "اختر صورة" : "Choose Image"}</span>
                 <input

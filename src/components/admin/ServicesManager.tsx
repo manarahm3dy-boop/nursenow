@@ -411,7 +411,7 @@ export function ServicesManager({
             <div>
               <label className="text-xs font-bold text-slate-700">الأيقونة الطبية</label>
               <div className="flex items-center gap-2">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF3FF] text-[#087FF5] shrink-0">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEF9F0] text-[#2E8B57] shrink-0">
                   <MedicalIcon name={form.iconName} className="h-5 w-5" />
                 </div>
                 <Select
